@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocioPedia – Master Sociology for UPSC Optional</title>
+  <meta name="description" content="India's most comprehensive UPSC Sociology Optional learning platform. Master Paper I & II with thinker cards, case studies, PYQs, mind maps, quizzes and answer writing frameworks." />
+  <meta name="keywords" content="UPSC Sociology Optional, UPSC Mains, Sociology Paper 1, Sociology Paper 2, Karl Marx, Emile Durkheim, Max Weber, Indian Society, Caste System" />
+  <meta name="author" content="SocioPedia" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗️</span>
+      <span class="logo-text">SocioPedia</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="paper1.html" class="nav-link">Paper I <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="paper1.html#sociology-discipline">The Discipline</a>
+          <a href="paper1.html#sociology-science">Sociology as Science</a>
+          <a href="paper1.html#research-methods">Research Methods</a>
+          <a href="thinkers.html">Sociological Thinkers</a>
+          <a href="paper1.html#stratification">Stratification</a>
+          <a href="paper1.html#works-economic">Works & Economic Life</a>
+          <a href="paper1.html#politics-society">Politics & Society</a>
+          <a href="paper1.html#religion-society">Religion & Society</a>
+          <a href="paper1.html#kinship">Kinship Systems</a>
+          <a href="paper1.html#social-change">Social Change</a>
+        </div>
+      </li>
+      <li class="nav-dropdown">
+        <a href="paper2.html" class="nav-link">Paper II <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="paper2.html#indian-society">Indian Society</a>
+          <a href="paper2.html#caste-system">Caste System</a>
+          <a href="paper2.html#social-change-india">Social Change in India</a>
+          <a href="paper2.html#rural-agrarian">Rural & Agrarian</a>
+          <a href="paper2.html#social-movements">Social Movements</a>
+          <a href="paper2.html#population">Population Dynamics</a>
+        </div>
+      </li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="fa fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="search-btn" id="searchBtn" aria-label="Search">
+        <i class="fa fa-search"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-tags">
+      <span class="tag" onclick="searchFor('Karl Marx')">Karl Marx</span>
+      <span class="tag" onclick="searchFor('Caste System')">Caste System</span>
+      <span class="tag" onclick="searchFor('Social Change')">Social Change</span>
+      <span class="tag" onclick="searchFor('Positivism')">Positivism</span>
+      <span class="tag" onclick="searchFor('Stratification')">Stratification</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up">
+      <span class="badge-dot"></span>
+      India's #1 UPSC Sociology Platform
+    </div>
+    <h1 class="hero-title animate-fade-up delay-1">
+      Master <span class="gradient-text">Sociology</span><br/>for UPSC Optional
+    </h1>
+    <p class="hero-subtitle animate-fade-up delay-2">
+      Complete Paper I & II coverage · 50+ Thinkers · PYQs · Case Studies ·<br/>
+      Mind Maps · Answer Writing Frameworks · Interactive Quizzes
+    </p>
+    <div class="hero-cta animate-fade-up delay-3">
+      <a href="paper1.html" class="btn btn-primary">
+        <i class="fa fa-book-open"></i> Start Learning Paper I
+      </a>
+      <a href="paper2.html" class="btn btn-secondary">
+        <i class="fa fa-landmark"></i> Explore Paper II
+      </a>
+    </div>
+    <div class="hero-stats animate-fade-up delay-4">
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Marks Coverage</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Key Thinkers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">PYQs Covered</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Syllabus Coverage</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="section features-section" id="features">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Why SocioPedia?</span>
+      <h2 class="section-title">Everything You Need to <span class="gradient-text">Ace Sociology</span></h2>
+      <p class="section-desc">Designed exclusively for UPSC aspirants – conceptual clarity, answer writing, and revision all in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll" style="--delay:0s">
+        <div class="feature-icon" style="--color:#6366f1">
+          <i class="fa fa-users"></i>
+        </div>
+        <h3>Thinker Cards</h3>
+        <p>Deep-dive into Marx, Durkheim, Weber, Parsons, Merton and more with visual concept maps and quote cards.</p>
+        <a href="thinkers.html" class="feature-link">Explore Thinkers <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll" style="--delay:0.1s">
+        <div class="feature-icon" style="--color:#8b5cf6">
+          <i class="fa fa-project-diagram"></i>
+        </div>
+        <h3>Mind Maps</h3>
+        <p>Visual revision maps for every major topic – perfect for quick review before the exam.</p>
+        <a href="mindmap.html" class="feature-link">View Mind Maps <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll" style="--delay:0.2s">
+        <div class="feature-icon" style="--color:#06b6d4">
+          <i class="fa fa-question-circle"></i>
+        </div>
+        <h3>PYQ Bank</h3>
+        <p>Year-wise and topic-wise previous year questions with model answer frameworks.</p>
+        <a href="pyq.html" class="feature-link">Practice PYQs <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll" style="--delay:0.3s">
+        <div class="feature-icon" style="--color:#10b981">
+          <i class="fa fa-flask"></i>
+        </div>
+        <h3>Case Studies</h3>
+        <p>Real-world case studies for Indian and global contexts to enrich your UPSC answers.</p>
+        <a href="paper2.html" class="feature-link">Read Case Studies <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll" style="--delay:0.4s">
+        <div class="feature-icon" style="--color:#f59e0b">
+          <i class="fa fa-list-check"></i>
+        </div>
+        <h3>Interactive Quizzes</h3>
+        <p>Test your knowledge with MCQs, chapter-wise quizzes, and full-length mock tests.</p>
+        <a href="quiz.html" class="feature-link">Take a Quiz <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="feature-card animate-on-scroll" style="--delay:0.5s">
+        <div class="feature-icon" style="--color:#ef4444">
+          <i class="fa fa-pen-nib"></i>
+        </div>
+        <h3>Answer Writing</h3>
+        <p>UPSC-style answer frameworks with introduction, body, thinker integration, and conclusion guide.</p>
+        <a href="paper1.html#answer-writing" class="feature-link">Learn Framework <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK ACCESS PAPERS ===== -->
+<section class="section papers-section" id="papers">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Your Learning Path</span>
+      <h2 class="section-title">Complete <span class="gradient-text">Syllabus Coverage</span></h2>
+    </div>
+    <div class="papers-grid">
+      <!-- Paper I -->
+      <div class="paper-card animate-on-scroll" style="--delay:0s">
+        <div class="paper-header paper1-header">
+          <div class="paper-badge">Paper I</div>
+          <h3>Fundamentals of<br/>Sociology</h3>
+          <p>250 Marks · 10 Units</p>
+          <div class="paper-progress-bar">
+            <div class="paper-progress-fill" id="paper1Progress"></div>
+          </div>
+        </div>
+        <div class="paper-body">
+          <ul class="topic-list">
+            <li><a href="paper1.html#sociology-discipline"><i class="fa fa-check-circle"></i> Sociology – The Discipline</a></li>
+            <li><a href="paper1.html#sociology-science"><i class="fa fa-check-circle"></i> Sociology as Science</a></li>
+            <li><a href="paper1.html#research-methods"><i class="fa fa-check-circle"></i> Research Methods & Analysis</a></li>
+            <li><a href="thinkers.html"><i class="fa fa-check-circle"></i> Sociological Thinkers (6)</a></li>
+            <li><a href="paper1.html#stratification"><i class="fa fa-check-circle"></i> Stratification & Mobility</a></li>
+            <li><a href="paper1.html#works-economic"><i class="fa fa-check-circle"></i> Works & Economic Life</a></li>
+            <li><a href="paper1.html#politics-society"><i class="fa fa-check-circle"></i> Politics & Society</a></li>
+            <li><a href="paper1.html#religion-society"><i class="fa fa-check-circle"></i> Religion & Society</a></li>
+            <li><a href="paper1.html#kinship"><i class="fa fa-check-circle"></i> Systems of Kinship</a></li>
+            <li><a href="paper1.html#social-change"><i class="fa fa-check-circle"></i> Social Change in Modern Society</a></li>
+          </ul>
+          <a href="paper1.html" class="btn btn-primary btn-full">
+            <i class="fa fa-play"></i> Start Paper I
+          </a>
+        </div>
+      </div>
+      <!-- Paper II -->
+      <div class="paper-card animate-on-scroll" style="--delay:0.15s">
+        <div class="paper-header paper2-header">
+          <div class="paper-badge">Paper II</div>
+          <h3>Indian Society –<br/>Structure & Change</h3>
+          <p>250 Marks · 8 Units</p>
+          <div class="paper-progress-bar">
+            <div class="paper-progress-fill" id="paper2Progress"></div>
+          </div>
+        </div>
+        <div class="paper-body">
+          <ul class="topic-list">
+            <li><a href="paper2.html#indian-society"><i class="fa fa-check-circle"></i> Introducing Indian Society</a></li>
+            <li><a href="paper2.html#caste-system"><i class="fa fa-check-circle"></i> Caste System & Social Structure</a></li>
+            <li><a href="paper2.html#tribes"><i class="fa fa-check-circle"></i> Tribal Communities</a></li>
+            <li><a href="paper2.html#social-change-india"><i class="fa fa-check-circle"></i> Social Change in India</a></li>
+            <li><a href="paper2.html#rural-agrarian"><i class="fa fa-check-circle"></i> Rural & Agrarian Structure</a></li>
+            <li><a href="paper2.html#industrialization"><i class="fa fa-check-circle"></i> Industrialization & Urbanization</a></li>
+            <li><a href="paper2.html#social-movements"><i class="fa fa-check-circle"></i> Social Movements in India</a></li>
+            <li><a href="paper2.html#population"><i class="fa fa-check-circle"></i> Population & Development</a></li>
+          </ul>
+          <a href="paper2.html" class="btn btn-secondary btn-full">
+            <i class="fa fa-play"></i> Start Paper II
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THINKERS SHOWCASE ===== -->
+<section class="section thinkers-section" id="thinkers-home">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Foundational Minds</span>
+      <h2 class="section-title">Sociological <span class="gradient-text">Thinkers</span></h2>
+      <p class="section-desc">Master the key thinkers that form the backbone of UPSC Sociology.</p>
+    </div>
+    <div class="thinkers-grid">
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0s" onclick="location.href='thinkers.html#marx'">
+        <div class="thinker-avatar" style="--color:#ef4444">M</div>
+        <div class="thinker-info">
+          <h4>Karl Marx</h4>
+          <p>Historical Materialism · Class Struggle · Alienation</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0.1s" onclick="location.href='thinkers.html#durkheim'">
+        <div class="thinker-avatar" style="--color:#6366f1">D</div>
+        <div class="thinker-info">
+          <h4>Émile Durkheim</h4>
+          <p>Social Facts · Suicide · Division of Labour</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0.2s" onclick="location.href='thinkers.html#weber'">
+        <div class="thinker-avatar" style="--color:#8b5cf6">W</div>
+        <div class="thinker-info">
+          <h4>Max Weber</h4>
+          <p>Social Action · Bureaucracy · Protestant Ethic</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0.3s" onclick="location.href='thinkers.html#parsons'">
+        <div class="thinker-avatar" style="--color:#06b6d4">P</div>
+        <div class="thinker-info">
+          <h4>Talcott Parsons</h4>
+          <p>Social System · AGIL · Pattern Variables</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0.4s" onclick="location.href='thinkers.html#merton'">
+        <div class="thinker-avatar" style="--color:#10b981">Mn</div>
+        <div class="thinker-info">
+          <h4>Robert K. Merton</h4>
+          <p>Middle Range Theory · Anomie · Functions</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+      <div class="thinker-mini-card animate-on-scroll" style="--delay:0.5s" onclick="location.href='thinkers.html#mead'">
+        <div class="thinker-avatar" style="--color:#f59e0b">Me</div>
+        <div class="thinker-info">
+          <h4>G.H. Mead</h4>
+          <p>Self & Identity · Symbolic Interactionism</p>
+        </div>
+        <i class="fa fa-arrow-right thinker-arrow"></i>
+      </div>
+    </div>
+    <div class="text-center animate-on-scroll">
+      <a href="thinkers.html" class="btn btn-outline">
+        <i class="fa fa-users"></i> View All Thinkers
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK QUIZ CTA ===== -->
+<section class="section quiz-cta-section" id="quiz-cta">
+  <div class="container">
+    <div class="quiz-cta-card animate-on-scroll">
+      <div class="quiz-cta-content">
+        <div class="quiz-cta-icon">🧠</div>
+        <h2>Test Your Knowledge</h2>
+        <p>Take our topic-wise quizzes to assess your understanding and identify weak areas before the exam.</p>
+        <div class="quiz-cta-buttons">
+          <a href="quiz.html" class="btn btn-primary"><i class="fa fa-play"></i> Start Quiz</a>
+          <a href="pyq.html" class="btn btn-ghost"><i class="fa fa-history"></i> Browse PYQs</a>
+        </div>
+      </div>
+      <div class="quiz-cta-stats">
+        <div class="quiz-stat">
+          <span class="quiz-stat-num">150+</span>
+          <span class="quiz-stat-label">MCQs Available</span>
+        </div>
+        <div class="quiz-stat">
+          <span class="quiz-stat-num">50+</span>
+          <span class="quiz-stat-label">PYQ Answers</span>
+        </div>
+        <div class="quiz-stat">
+          <span class="quiz-stat-num">10</span>
+          <span class="quiz-stat-label">Topic-wise Sets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRESS DASHBOARD ===== -->
+<section class="section progress-section" id="progress">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Track Your Journey</span>
+      <h2 class="section-title">Your <span class="gradient-text">Progress Dashboard</span></h2>
+    </div>
+    <div class="dashboard-grid">
+      <div class="dashboard-card animate-on-scroll">
+        <h4><i class="fa fa-chart-pie"></i> Overall Progress</h4>
+        <div class="circular-progress" id="overallProgress">
+          <div class="circular-inner"></div>
+        </div>
+        <p class="progress-label" id="progressLabel">0% Complete</p>
+      </div>
+      <div class="dashboard-card animate-on-scroll" style="--delay:0.1s">
+        <h4><i class="fa fa-bookmark"></i> Bookmarks</h4>
+        <div class="bookmark-list" id="bookmarkList">
+          <p class="empty-state">No bookmarks yet. Start reading and save topics!</p>
+        </div>
+      </div>
+      <div class="dashboard-card animate-on-scroll" style="--delay:0.2s">
+        <h4><i class="fa fa-trophy"></i> Quiz Scores</h4>
+        <div class="quiz-scores-list" id="quizScoresList">
+          <p class="empty-state">No quizzes taken yet.</p>
+        </div>
+        <a href="quiz.html" class="btn btn-primary btn-sm">Take a Quiz</a>
+      </div>
+      <div class="dashboard-card animate-on-scroll" style="--delay:0.3s">
+        <h4><i class="fa fa-fire"></i> Study Streak</h4>
+        <div class="streak-display" id="streakDisplay">
+          <span class="streak-num" id="streakNum">0</span>
+          <span class="streak-text">Day Streak</span>
+        </div>
+        <div class="streak-calendar" id="streakCalendar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANSWER WRITING FRAMEWORK ===== -->
+<section class="section framework-section" id="answer-writing">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Answer Writing Guide</span>
+      <h2 class="section-title">UPSC <span class="gradient-text">Answer Framework</span></h2>
+      <p class="section-desc">Structure every 15-mark and 20-mark answer for maximum impact.</p>
+    </div>
+    <div class="framework-grid">
+      <div class="framework-step animate-on-scroll" style="--step-color:#6366f1; --delay:0s">
+        <div class="step-num">01</div>
+        <h4>Introduction</h4>
+        <ul>
+          <li>Define the concept clearly</li>
+          <li>Give a relevant quote or thinker reference</li>
+          <li>Contextualise for Indian society</li>
+          <li>State your thesis in 2–3 lines</li>
+        </ul>
+      </div>
+      <div class="framework-step animate-on-scroll" style="--step-color:#8b5cf6; --delay:0.1s">
+        <div class="step-num">02</div>
+        <h4>Body – Theoretical Perspective</h4>
+        <ul>
+          <li>Present 2–3 sociological theories</li>
+          <li>Integrate thinker views (Marx/Weber/Durkheim)</li>
+          <li>Use sub-headings for clarity</li>
+          <li>Add relevant examples</li>
+        </ul>
+      </div>
+      <div class="framework-step animate-on-scroll" style="--step-color:#06b6d4; --delay:0.2s">
+        <div class="step-num">03</div>
+        <h4>Body – Indian Context</h4>
+        <ul>
+          <li>Apply theory to Indian society</li>
+          <li>Add data and statistics</li>
+          <li>Mention government policies</li>
+          <li>Use case studies (villages, movements)</li>
+        </ul>
+      </div>
+      <div class="framework-step animate-on-scroll" style="--step-color:#10b981; --delay:0.3s">
+        <div class="step-num">04</div>
+        <h4>Critical Analysis</h4>
+        <ul>
+          <li>Present critiques of theories</li>
+          <li>Discuss contemporary relevance</li>
+          <li>Mention feminist/Dalit perspectives</li>
+          <li>Show multi-dimensional thinking</li>
+        </ul>
+      </div>
+      <div class="framework-step animate-on-scroll" style="--step-color:#f59e0b; --delay:0.4s">
+        <div class="step-num">05</div>
+        <h4>Conclusion</h4>
+        <ul>
+          <li>Summarise key points</li>
+          <li>End with a forward-looking statement</li>
+          <li>Reference constitutional values if applicable</li>
+          <li>Keep it optimistic and balanced</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">⚗️</span>
+          <span class="logo-text">SocioPedia</span>
+        </a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform. Master Paper I & II with conceptual clarity and structured answer writing.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h5>Paper I</h5>
+        <ul>
+          <li><a href="paper1.html#sociology-discipline">The Discipline</a></li>
+          <li><a href="paper1.html#sociology-science">Sociology as Science</a></li>
+          <li><a href="thinkers.html">Thinkers</a></li>
+          <li><a href="paper1.html#stratification">Stratification</a></li>
+          <li><a href="paper1.html#social-change">Social Change</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Paper II</h5>
+        <ul>
+          <li><a href="paper2.html#caste-system">Caste System</a></li>
+          <li><a href="paper2.html#social-change-india">Social Change India</a></li>
+          <li><a href="paper2.html#rural-agrarian">Rural & Agrarian</a></li>
+          <li><a href="paper2.html#social-movements">Social Movements</a></li>
+          <li><a href="paper2.html#population">Population</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+          <li><a href="mindmap.html">Mind Maps</a></li>
+          <li><a href="#answer-writing">Answer Writing</a></li>
+          <li><a href="#progress">Progress Tracker</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SocioPedia. Built with ❤️ for UPSC aspirants.</p>
+      <p>Disclaimer: Educational content only. Not affiliated with UPSC.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fa fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

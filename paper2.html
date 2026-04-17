@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper II – Indian Society: Structure & Change | SocioPedia UPSC</title>
+  <meta name="description" content="Complete UPSC Sociology Paper II – Indian Society. Covers caste, tribes, social change, Sanskritization, rural structure, social movements, population and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="paper1.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="read-progress"><div class="read-progress-bar" id="readProgressBar"></div></div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="paper1.html" class="nav-link">Paper I</a></li>
+      <li class="nav-dropdown">
+        <a href="paper2.html" class="nav-link active">Paper II <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#indian-society">Indian Society Intro</a>
+          <a href="#caste-system">Caste System</a>
+          <a href="#tribes">Tribal Communities</a>
+          <a href="#social-change-india">Social Change in India</a>
+          <a href="#rural-agrarian">Rural & Agrarian</a>
+          <a href="#industrialization">Industrialization</a>
+          <a href="#social-movements">Social Movements</a>
+          <a href="#population">Population Dynamics</a>
+        </div>
+      </li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-tags">
+      <span class="tag" onclick="searchFor('Caste System')">Caste System</span>
+      <span class="tag" onclick="searchFor('Sanskritization')">Sanskritization</span>
+      <span class="tag" onclick="searchFor('Social Movements')">Social Movements</span>
+    </div>
+  </div>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#0a0a0f 0%,#0d2233 50%,#071a12 100%)">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge" style="color:var(--accent); background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3)">Paper II · 250 Marks</div>
+    <h1>Indian Society – <span class="gradient-text">Structure & Change</span></h1>
+    <p>The applied paper of UPSC Sociology — caste, tribes, religion, family, agrarian relations, social movements, and India's demographic transformation.</p>
+  </div>
+</section>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Paper II Topics</div>
+      <a href="#indian-society" class="sidebar-link active" data-section="indian-society">
+        <i class="fa fa-map-marker-alt"></i> Indian Society Intro
+      </a>
+      <a href="#caste-system" class="sidebar-link" data-section="caste-system">
+        <i class="fa fa-sitemap"></i> Caste System
+      </a>
+      <a href="#tribes" class="sidebar-link" data-section="tribes">
+        <i class="fa fa-mountain"></i> Tribal Communities
+      </a>
+      <a href="#social-change-india" class="sidebar-link" data-section="social-change-india">
+        <i class="fa fa-arrows-rotate"></i> Social Change India
+      </a>
+      <a href="#rural-agrarian" class="sidebar-link" data-section="rural-agrarian">
+        <i class="fa fa-tractor"></i> Rural & Agrarian
+      </a>
+      <a href="#industrialization" class="sidebar-link" data-section="industrialization">
+        <i class="fa fa-industry"></i> Industrialization
+      </a>
+      <a href="#politics-india" class="sidebar-link" data-section="politics-india">
+        <i class="fa fa-landmark"></i> Politics & Society
+      </a>
+      <a href="#religion-india" class="sidebar-link" data-section="religion-india">
+        <i class="fa fa-om"></i> Religion & Communalism
+      </a>
+      <a href="#social-movements" class="sidebar-link" data-section="social-movements">
+        <i class="fa fa-fist-raised"></i> Social Movements
+      </a>
+      <a href="#population" class="sidebar-link" data-section="population">
+        <i class="fa fa-chart-line"></i> Population Dynamics
+      </a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- ===== UNIT 1: INTRODUCING INDIAN SOCIETY ===== -->
+    <section class="content-section section-anchor" id="indian-society">
+      <div class="content-section-title">
+        🇮🇳 Introducing Indian Society
+        <button class="bookmark-btn" data-topic="indian-society"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Key sociological perspectives on Indian society — Indology, Structural-Functionalism, and Marxist approaches.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Perspectives on Indian Society</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-scroll"></i> Indological Perspective (GS Ghurye)</h4>
+            <ul>
+              <li>G.S. Ghurye – "Father of Indian Sociology"</li>
+              <li>Used textual sources (Vedas, Shastras, Puranas) to study Indian society</li>
+              <li>Focused on caste, culture, and civilization</li>
+              <li>India is a product of <strong>Brahminic civilization</strong></li>
+              <li>Criticism: Too text-based, ignores lived reality, elite bias</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-balance-scale"></i> Structural-Functionalist (MN Srinivas)</h4>
+            <ul>
+              <li>M.N. Srinivas – India's most celebrated fieldwork sociologist</li>
+              <li>Focus on <strong>field view</strong> – studying society from bottom up</li>
+              <li>Concepts: Dominant Caste, Sanskritization, Westernization, Secularization</li>
+              <li>Village as unit of study — conducted fieldwork in Rampura (Mysore)</li>
+              <li><strong>Criticism:</strong> Under-weights power and conflict</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-fist-raised"></i> Marxist Perspective (AR Desai)</h4>
+            <ul>
+              <li>A.R. Desai – applied Marxist framework to India</li>
+              <li>Colonial capitalism shaped Indian social structure</li>
+              <li>Caste and religion are ideological superstructures preserving class interests</li>
+              <li>Focus on rural poor, landless laborers, and class consciousness</li>
+              <li>"Social Background of Indian Nationalism" (1948)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="upsc-note-box animate-on-scroll">
+          <h4><i class="fa fa-pencil"></i> UPSC Notes – Impact of Colonial Rule</h4>
+          <ul>
+            <li>Colonial rule disrupted traditional economic and social structures</li>
+            <li>Introduction of <strong>land revenue systems</strong> (Zamindari, Ryotwari, Mahalwari) created new class structures</li>
+            <li><strong>English education</strong> created a westernized middle class that led the nationalist movement</li>
+            <li>Census-based <strong>enumeration of castes</strong> rigidified the caste system (Dirks's thesis)</li>
+            <li>Personal law codification froze customary practices</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 2: CASTE SYSTEM ===== -->
+    <section class="content-section section-anchor" id="caste-system">
+      <div class="content-section-title">
+        🔷 Caste System
+        <button class="bookmark-btn" data-topic="caste-system"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Features of the Caste System</h3>
+        <div class="key-points-box animate-on-scroll">
+          <h4><i class="fa fa-key"></i> Core Features of Caste</h4>
+          <ul class="key-points-list">
+            <li><strong>Segmental Division:</strong> Society divided into groups (castes) with distinct membership and boundaries</li>
+            <li><strong>Hierarchy:</strong> Castes arranged in ritual hierarchy — Brahmin at top, Shudra at bottom</li>
+            <li><strong>Restrictions on Commensality:</strong> Rules governing who can eat with whom</li>
+            <li><strong>Endogamy:</strong> Must marry within one's caste (most rigid marker)</li>
+            <li><strong>Hereditary Occupation:</strong> Jajmani system — occupations linked to caste by birth</li>
+            <li><strong>Ritual Pollution/Purity:</strong> Concept of purity regulates social interaction</li>
+            <li><strong>Untouchability:</strong> Some castes deemed so impure they are excluded from normal social life</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Sociological Perspectives on Caste</h3>
+        <div class="comparison-table-wrapper animate-on-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Thinker</th><th>School</th><th>Main Argument</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GS Ghurye</td><td>Indological</td><td>Caste = Brahminic civilization; 6 features; Brahmins as creators of caste ideology</td></tr>
+              <tr><td>MN Srinivas</td><td>Structural-Functionalism</td><td>Dominant Caste; Caste more about ritual status; Focus on village dynamics</td></tr>
+              <tr><td>Louis Dumont</td><td>Structuralism</td><td>"Homo Hierarchicus" — Indian society defined by purity-impurity opposition; holism vs individualism</td></tr>
+              <tr><td>André Béteille</td><td>Comparative</td><td>Caste, Class & Power are three distinct but overlapping systems; modern India sees convergence</td></tr>
+              <tr><td>BR Ambedkar</td><td>Dalit/Anti-caste</td><td>Caste is not just a social division; it is a division of laborers; Annihilation of Caste needed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="thinker-quote animate-on-scroll">
+          <blockquote>"Caste is not merely a division of labour. It is a division of labourers. Civilization does not allow an individual to go where his capacity leads him, but forces him to go where his caste leads him."</blockquote>
+          <cite>— Dr. B.R. Ambedkar, Annihilation of Caste (1936)</cite>
+        </div>
+
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-sitemap"></i> Dominant Caste (MN Srinivas)</h4>
+          <p class="body-text" style="margin:0">A caste is "dominant" if it possesses a preponderance of <strong>numerical strength, economic power (land ownership), political power, and ritual status</strong>. Example: Marathas in Maharashtra, Jats in Haryana, Reddys in Andhra Pradesh. The dominant caste concept shows that ritual (Brahminic) hierarchy and actual power are often different things.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Untouchability and Dalit Question</h3>
+        <div class="case-study-box animate-on-scroll">
+          <h4><i class="fa fa-search"></i> Case Study – Untouchability in Contemporary India</h4>
+          <p>Despite constitutional abolition (Article 17), untouchability persists in rural India. NCRB 2022 data shows crimes against Dalits have increased. Manual scavenging though banned (2013 Act) still prevails. Khairlanji massacre (2006), Una flogging (2016), Hathras rape (2020) are instances of continued caste violence. The Dalit movement, led by Ambedkar's legacy, has transformed into BSP-style electoral politics and cultural assertion movements.</p>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions – Caste</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically examine Dumont's thesis on the caste system as presented in "Homo Hierarchicus".</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">How does Ambedkar's analysis of caste differ from that of Ghurye and Dumont?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2021</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">Examine the concept of 'dominant caste' as given by M.N. Srinivas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 3: TRIBAL COMMUNITIES ===== -->
+    <section class="content-section section-anchor" id="tribes">
+      <div class="content-section-title">
+        🏔️ Tribal Communities
+        <button class="bookmark-btn" data-topic="tribes"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Who are Tribes? Definitional Problems</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-question-circle"></i> Definitional Issues</h4>
+            <ul>
+              <li>No single universally accepted definition of "tribe"</li>
+              <li><strong>Ghurye's view:</strong> Tribes are "backward Hindus" — part of Hindu civilization</li>
+              <li><strong>Verrier Elwin's view:</strong> Tribes are distinct communities; must be isolated and protected</li>
+              <li><strong>Constitutional:</strong> "Scheduled Tribes" — listed in Schedule V & VI</li>
+              <li>India has 700+ tribal communities; 8.6% of population (Census 2011)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-map-marked-alt"></i> Geographic Distribution</h4>
+            <ul>
+              <li><strong>Northeastern India:</strong> Nagas, Mizos, Khasis, Bodos</li>
+              <li><strong>Central India:</strong> Gonds, Mundas, Santhals, Bhils (largest tribal group)</li>
+              <li><strong>Southern India:</strong> Todas, Irulas, Chenchus</li>
+              <li><strong>Andaman & Nicobar:</strong> Sentinelese (most isolated)</li>
+              <li>Most tribes live in forest regions rich in minerals → development-displacement conflict</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-balance-scale"></i> Integration Debate: Nehru vs Ghurye</h4>
+          <div class="comparison-table-wrapper" style="margin-top:1rem; border-radius:var(--radius-md)">
+            <table class="comparison-table">
+              <thead><tr><th>Ghurye's Approach</th><th>Elwin's/Nehru's Approach</th></tr></thead>
+              <tbody>
+                <tr><td>Tribes should be assimilated into Hindu mainstream</td><td>Tribes should be allowed to develop at their own pace</td></tr>
+                <tr><td>Tribal: "backward Hindus"</td><td>Tribal culture is unique; must be preserved</td></tr>
+                <tr><td>Integration through Hinduization</td><td>Integration through development, not assimilation</td></tr>
+                <tr><td>Nehru's Tribal Panchsheel based on Elwin's model</td><td>Nehru's policy: autonomy in Schedule V & VI areas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-study-box animate-on-scroll">
+          <h4><i class="fa fa-search"></i> Case Study – Tribal Displacement in India</h4>
+          <p>The <strong>Narmada Bachao Andolan (NBA)</strong> highlighted how large-scale dam projects (Sardar Sarovar) displaced millions of tribal people without proper rehabilitation. Medha Patkar's movement became a symbol of tribal rights vs development. Similarly, the <strong>POSCO controversy</strong> in Odisha and forest land acquisition for mining projects reflect the core conflict. The <strong>Forest Rights Act (2006)</strong> was a landmark to address historical injustice to tribal communities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 4: SOCIAL CHANGE IN INDIA ===== -->
+    <section class="content-section section-anchor" id="social-change-india">
+      <div class="content-section-title">
+        🔄 Social Change in India
+        <button class="bookmark-btn" data-topic="social-change-india"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Processes of Change: Sanskritization, Westernization, Modernization</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-arrow-up"></i> Sanskritization (MN Srinivas)</h4>
+            <ul>
+              <li>A process by which a low or middle Hindu caste tries to <strong>raise its ritual status</strong> by adopting customs of higher castes</li>
+              <li>Adopt ritual practices, food habits, dress, speech of twice-born (dvija) castes</li>
+              <li>Not just Brahmin emulation — also includes Kshatriya and Vaishya models</li>
+              <li><em>Critique:</em> Doesn't eliminate caste hierarchy — just moves within it (Béteille, Ghurye)</li>
+              <li><em>Limitations:</em> Women have less opportunity to Sanskritize; not about economic change</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-globe"></i> Westernization (MN Srinivas)</h4>
+            <ul>
+              <li>Changes due to 150+ years of British rule — technology, institutions, ideology, law, education</li>
+              <li>Operates at <strong>surface level</strong> (dress, food) and <strong>deep level</strong> (values: egalitarianism, individualism)</li>
+              <li>Created a westernized elite with English education</li>
+              <li><em>Critique:</em> Not a uniform process; class and region specific</li>
+              <li>Led to rise of nationalism, reform movements (Brahmo Samaj, Arya Samaj)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-city"></i> Modernization</h4>
+            <ul>
+              <li>Transition from traditional to modern society</li>
+              <li>Involves: industrialization, urbanization, democratization, secularization</li>
+              <li><strong>Yogendra Singh:</strong> Modernization in India has been partial — modernization of elites, not masses</li>
+              <li>Constitutional values: equality, secularism, democracy represent a modernization project</li>
+              <li><em>Critique:</em> Modernization = Westernization? Cultural bias in the concept</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flowchart animate-on-scroll">
+          <div class="flowchart-title"><i class="fa fa-arrows-rotate"></i> Srinivas's Model of Social Change in India</div>
+          <div class="flow-steps">
+            <div class="flow-step">Traditional Caste Order</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step warning">Sanskritization<br/><small>Lower castes imitate upper</small></div>
+            <div class="flow-arrow">+</div>
+            <div class="flow-step" style="background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.3);color:var(--accent)">Westernization<br/><small>British influence</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step success">Modernization<br/><small>Democratic, secular India</small></div>
+          </div>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Discuss the concept of Sanskritization. How is it different from Westernization as processes of social change in India?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2020</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically analyze the limitations of Sanskritization as a factor of social mobility in India.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 5: RURAL & AGRARIAN ===== -->
+    <section class="content-section section-anchor" id="rural-agrarian">
+      <div class="content-section-title">
+        🌾 Rural & Agrarian Structure
+        <button class="bookmark-btn" data-topic="rural-agrarian"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Village Studies & Jajmani System</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-home"></i> Village India – Social Structure</h4>
+            <ul>
+              <li>Indian village was the basic unit of traditional society</li>
+              <li>MN Srinivas: Village is <strong>not isolated</strong> — connected via market, pilgrimage, marriage networks</li>
+              <li>Oscar Lewis: "Village India" – studied Rampur, questioned idealization</li>
+              <li>Dube, Mukherjee: Marxist analysis – caste hierarchies = class hierarchies</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-handshake"></i> Jajmani System</h4>
+            <ul>
+              <li>System of <strong>economic exchange between caste groups</strong> in a village</li>
+              <li>Jajman (patron) receives services from kamin (serving castes)</li>
+              <li>W.H. Wiser (1936): Described it as a system of mutual obligation</li>
+              <li>Marxist critique: Jajmani exploitative — maintains Brahmin/upper-caste dominance</li>
+              <li>Decline due to modernization, market economy, Green Revolution</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Land Reforms in Independent India</h3>
+        <div class="key-points-box animate-on-scroll">
+          <h4><i class="fa fa-key"></i> Land Reform Measures Post-1947</h4>
+          <ul class="key-points-list">
+            <li><strong>Abolition of Zamindari (1950s):</strong> Eliminated absentee landlordism; benefited some tenants</li>
+            <li><strong>Tenancy Reforms:</strong> Security of tenure, rent regulation; variable implementation across states</li>
+            <li><strong>Land Ceiling Acts:</strong> Set maximum land ownership limits; redistributed to landless</li>
+            <li><strong>Redistribution of Surplus Land:</strong> In theory radical; in practice limited (loopholes, benami holdings)</li>
+            <li><strong>Consolidation of Holdings:</strong> Merged fragmented plots for efficiency</li>
+            <li><strong>Bhoodan Movement (Vinoba Bhave):</strong> Voluntary land donation to landless — moral approach</li>
+          </ul>
+        </div>
+
+        <div class="concept-box warning animate-on-scroll">
+          <h4><i class="fa fa-seedling"></i> Green Revolution & Its Social Impact</h4>
+          <p class="body-text" style="margin:0">
+            The Green Revolution (1960s–70s) transformed Indian agriculture through HYV seeds, irrigation, fertilizers, and mechanization. <strong>Social Impact:</strong> Widened gap between rich and poor farmers; benefited mainly large landholders; created rural capitalism; displaced agricultural labor through mechanization; led to agrarian unrest (Naxalism in Bengal/AP). Geographically limited to Punjab, Haryana, AP — created regional imbalances.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 6: INDUSTRIALIZATION ===== -->
+    <section class="content-section section-anchor" id="industrialization">
+      <div class="content-section-title">
+        🏭 Industrialization & Urbanization
+        <button class="bookmark-btn" data-topic="industrialization"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Modern Industry and Urban Growth</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-chart-bar"></i> Industrialization in India</h4>
+            <ul>
+              <li>Colonial India saw deindustrialization (handicrafts destroyed)</li>
+              <li>Post-independence: Nehru's <strong>temple of modern India</strong> — PSUs, steel plants, dams</li>
+              <li>1991 Liberalization: Shift from state-led to market-led industrialization</li>
+              <li>Working class emerged — organized labor, trade unions</li>
+              <li>Informal sector dominates (90% workforce)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-city"></i> Urbanization Trends</h4>
+            <ul>
+              <li>India: 31% urban (2011), ~38% urban (2023 est.)</li>
+              <li>Urban growth concentrated in mega-cities (Mumbai, Delhi, Bangalore)</li>
+              <li>Urban slums: Dharavi is Asia's largest slum</li>
+              <li>Urbanization → new class structures, anonymity, weakening of traditional ties</li>
+              <li>Urban sociology: Louis Wirth — city life creates urbanism as a way of life</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-child"></i> Labor Issues</h4>
+            <ul>
+              <li><strong>Child Labour:</strong> 10.1 million child laborers (Census 2011); brickkilns, carpet industry</li>
+              <li><strong>Bonded Labour:</strong> Persists despite Bonded Labour System Abolition Act 1976</li>
+              <li><strong>Migration:</strong> COVID-19 exposed India's migrant labor crisis</li>
+              <li><strong>Gig Economy:</strong> New forms of precarious work (Zomato, Ola drivers)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 7: POLITICS & SOCIETY IN INDIA ===== -->
+    <section class="content-section section-anchor" id="politics-india">
+      <div class="content-section-title">
+        🗳️ Politics & Society in India
+        <button class="bookmark-btn" data-topic="politics-india"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Caste in Indian Politics</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-vote-yea"></i> Democracy & Caste</h4>
+            <ul>
+              <li><strong>Rajni Kothari:</strong> "Caste in Indian Politics" — Caste groups function as political lobbies</li>
+              <li>Universal suffrage mobilized caste as a political resource</li>
+              <li>Politicians appeal to caste for votes; castes use political parties for welfare</li>
+              <li><strong>Dipankar Gupta:</strong> Caste doesn't hierarchicalize — it mobilizes horizontally</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-map"></i> Regionalism & Decentralization</h4>
+            <ul>
+              <li>73rd & 74th Constitutional Amendments (1992): Panchayati Raj system</li>
+              <li>Devolution of power to village panchayats</li>
+              <li>Mandatory reservation for women (1/3), SC/ST in panchayat seats</li>
+              <li>Regionalism: demand for smaller states, linguistic states, autonomy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 8: RELIGION & COMMUNALISM ===== -->
+    <section class="content-section section-anchor" id="religion-india">
+      <div class="content-section-title">
+        🕌 Religion & Communalism in India
+        <button class="bookmark-btn" data-topic="religion-india"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Religious Communities & Secularism</h3>
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-balance-scale"></i> Indian Secularism — Distinct Model</h4>
+          <p class="body-text" style="margin:0">India's concept of secularism differs from the Western model (<em>separation of state and religion</em>). India practices <strong>"principled distance"</strong> (Rajeev Bhargava) — the state can intervene in religious affairs to ensure equality and remove social evils. Constitution grants freedom of religion (Art. 25-28) while prohibiting religious discrimination. Secularism is under threat from <strong>communalism</strong> — political mobilization on religious lines.</p>
+        </div>
+
+        <div class="case-study-box animate-on-scroll">
+          <h4><i class="fa fa-search"></i> Case Study – Communalism in India</h4>
+          <p><strong>Communalism</strong> is the ideology that the interests of religious communities are different and opposed. Historical roots in colonial "divide and rule" policy. Post-independence: Babri Masjid demolition (1992), Gujarat riots (2002). <strong>Social consequence:</strong> Communalism disrupts social cohesion, triggers mass violence, displaces minorities, and undermines constitutional values. <strong>Partha Chatterjee</strong> argues communalism is a product of modernity, not pre-modern religious sentiment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 9: SOCIAL MOVEMENTS ===== -->
+    <section class="content-section section-anchor" id="social-movements">
+      <div class="content-section-title">
+        ✊ Social Movements in India
+        <button class="bookmark-btn" data-topic="social-movements"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Types of Social Movements</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-tractor"></i> Peasant/Farmer Movements</h4>
+            <ul>
+              <li><strong>Tebhaga Movement (1946):</strong> Bengal; sharecroppers demanded 2/3 share of crop</li>
+              <li><strong>Telangana Movement (1946–51):</strong> Nizam's oppression; communist-led peasant revolt</li>
+              <li><strong>Green Revolution Farmers:</strong> New agrarian capitalism created new grievances</li>
+              <li><strong>Shetkari Sanghatna (Sharad Joshi):</strong> Maharashtra farmers' movement, 1980s</li>
+              <li><strong>Bhartiya Kisan Union (Tikait):</strong> Western UP farmers</li>
+              <li>2020–21 Farm Laws Protest: Modern social movement using digital mobilization</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-venus"></i> Women's Movement in India</h4>
+            <ul>
+              <li><strong>Phase 1 (Colonial):</strong> Social reforms — Sati, widow remarriage, women's education (Roy, Ranade)</li>
+              <li><strong>Phase 2 (Nationalist):</strong> Women integrated into freedom struggle</li>
+              <li><strong>Phase 3 (Post-independence):</strong> Women's organizations, equal pay, dowry</li>
+              <li><strong>Phase 4 (1970s–90s):</strong> Autonomous feminist groups; rape law reform (Shahada, Mathura case)</li>
+              <li><strong>Phase 5 (Contemporary):</strong> #MeToo, rights over body, equal inheritance</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-fist-raised"></i> Dalit Movement</h4>
+            <ul>
+              <li>Ambedkar-led movement for dignity and rights</li>
+              <li>Mahad Satyagraha (1927) — Right to public water</li>
+              <li>Conversion to Buddhism (1956) as rejection of Hinduism</li>
+              <li>Dalit Panthers (1972) — radical Maharashtra movement</li>
+              <li>BSP — electoral politics of Dalits (Kanshi Ram)</li>
+              <li>Contemporary: Rohith Vemula movement, University campuses</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-leaf"></i> Environmental Movements</h4>
+            <ul>
+              <li><strong>Chipko Movement (1973):</strong> Uttarakhand women hugged trees to stop logging</li>
+              <li><strong>Appiko Movement:</strong> Karnataka's Chipko</li>
+              <li><strong>Narmada Bachao Andolan:</strong> Anti-dam movement (Medha Patkar)</li>
+              <li><strong>Save Silent Valley:</strong> Kerala forest movement</li>
+              <li>Ramachandra Guha: "Environmentalism of the Poor" — survival (not luxury) environmentalism</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions – Social Movements</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Examine the contribution of Dalit movements to social transformation in India.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically analyze the nature and significance of women's movements in India from the colonial period to the present.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2021</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">Explain the significance of Chipko movement as an environmental movement in India.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 10: POPULATION DYNAMICS ===== -->
+    <section class="content-section section-anchor" id="population">
+      <div class="content-section-title">
+        📊 Population & Development
+        <button class="bookmark-btn" data-topic="population"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Demographic Profile of India</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-chart-line"></i> Key Demographic Facts</h4>
+            <ul>
+              <li>India: <strong>1.44 billion</strong> people (2024) — World's most populous nation</li>
+              <li>Population Growth Rate: 1.2% (declining)</li>
+              <li>TFR (Total Fertility Rate): ~2.0 (near replacement level)</li>
+              <li>Sex Ratio: 943 females per 1000 males (2011)</li>
+              <li>Child Sex Ratio (0–6): 914 (concern of female foeticide)</li>
+              <li>Life Expectancy: ~70 years</li>
+              <li>Infant Mortality Rate: ~28 per 1000 live births (2022)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-users"></i> Demographic Transition Theory</h4>
+            <ul>
+              <li>Stage I: High birth rate + High death rate (traditional society)</li>
+              <li>Stage II: High birth rate + Declining death rate → Population explosion</li>
+              <li>Stage III: Declining birth rate + Low death rate → Stabilization</li>
+              <li>Stage IV: Low birth + Low death — developed nations</li>
+              <li><strong>India:</strong> In stage II–III transition</li>
+              <li><strong>Demographic Dividend:</strong> Large working-age population (15–64) can boost economy</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-city"></i> Urbanization Challenges</h4>
+            <ul>
+              <li>Urban population to reach 50% by 2050</li>
+              <li>Problems: Housing, slums, water, waste, traffic</li>
+              <li>Urban-rural migration: "Push" (poverty, unemployment) and "Pull" (jobs, services) factors</li>
+              <li>Smart Cities Mission, AMRUT as policy responses</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="upsc-note-box animate-on-scroll">
+          <h4><i class="fa fa-pencil"></i> UPSC Notes – Population Policy</h4>
+          <ul>
+            <li>National Population Policy 2000 — voluntary approach to family planning</li>
+            <li>India moved away from compulsory sterilization (Emergency era policy) to education and choice</li>
+            <li>ICPD Cairo (1994): Reproductive rights of women are central to population policy</li>
+            <li><strong>Aging population</strong> is an emerging concern — increasing dependency ratio</li>
+            <li>Regional imbalance: South India (TFR ~1.7) vs BIMARU states (UP, Bihar TFR ~3.0)</li>
+          </ul>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Examine the demographic transition in India. What are its implications for social development?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2019</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">Discuss the relationship between urbanization and social change in India.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="text-center" style="padding: 3rem 0">
+      <a href="paper1.html" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Back to Paper I</a>
+      <a href="thinkers.html" class="btn btn-primary" style="margin-left:1rem"><i class="fa fa-users"></i> Explore Thinkers</a>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Paper II</h5>
+        <ul>
+          <li><a href="#caste-system">Caste System</a></li>
+          <li><a href="#social-change-india">Social Change</a></li>
+          <li><a href="#social-movements">Social Movements</a></li>
+          <li><a href="#population">Population</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+          <li><a href="mindmap.html">Mind Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SocioPedia. Built for UPSC aspirants.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>

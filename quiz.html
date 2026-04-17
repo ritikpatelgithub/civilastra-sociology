@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sociology Quiz – UPSC Preparation | SocioPedia</title>
+  <meta name="description" content="Test your UPSC Sociology Optional knowledge with topic-wise MCQs on Marx, Durkheim, Weber, Caste, Social Change and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .quiz-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .quiz-topic-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .topic-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all var(--transition-spring);
+      text-align: center;
+      font-family: var(--font-primary);
+    }
+    .topic-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .topic-btn.selected { border-color: var(--primary); background: rgba(99,102,241,0.1); }
+    .topic-btn .t-icon { font-size: 1.8rem; margin-bottom: 0.5rem; display: block; }
+    .topic-btn .t-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+    .topic-btn .t-count { font-size: 0.72rem; color: var(--text-muted); }
+    #quizSetup, #quizActive, #quizResult { transition: all 0.3s ease; }
+    #quizActive, #quizResult { display: none; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="paper1.html" class="nav-link">Paper I</a></li>
+      <li><a href="paper2.html" class="nav-link">Paper II</a></li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link active">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#080814 0%,#12071f 50%,#070f12 100%); min-height:35vh;">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge" style="color:#10b981; background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.3)">MCQ Practice</div>
+    <h1>Sociology <span class="gradient-text">Quiz Engine</span></h1>
+    <p>Test your conceptual clarity with curated MCQs. Instant feedback and detailed explanations included.</p>
+  </div>
+</section>
+
+<div class="quiz-page">
+
+  <!-- SETUP SCREEN -->
+  <div id="quizSetup">
+    <div class="section-header" style="text-align:left; margin-bottom:1.5rem">
+      <h2>Select a Topic to Start</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem">Choose any topic below and answer 10 questions. Your score will be saved.</p>
+    </div>
+    <div class="quiz-topic-selector animate-on-scroll">
+      <div class="topic-btn" onclick="startQuiz('marx')">
+        <span class="t-icon">⚒️</span>
+        <div class="t-name">Karl Marx</div>
+        <div class="t-count">10 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('durkheim')">
+        <span class="t-icon">📊</span>
+        <div class="t-name">Durkheim</div>
+        <div class="t-count">10 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('weber')">
+        <span class="t-icon">🏛️</span>
+        <div class="t-name">Max Weber</div>
+        <div class="t-count">10 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('caste')">
+        <span class="t-icon">🔷</span>
+        <div class="t-name">Caste System</div>
+        <div class="t-count">10 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('research')">
+        <span class="t-icon">🔬</span>
+        <div class="t-name">Research Methods</div>
+        <div class="t-count">8 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('stratification')">
+        <span class="t-icon">📏</span>
+        <div class="t-name">Stratification</div>
+        <div class="t-count">8 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('indian-movements')">
+        <span class="t-icon">✊</span>
+        <div class="t-name">Social Movements</div>
+        <div class="t-count">8 Questions</div>
+      </div>
+      <div class="topic-btn" onclick="startQuiz('mixed')">
+        <span class="t-icon">🎯</span>
+        <div class="t-name">Mixed – All Topics</div>
+        <div class="t-count">15 Questions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ ACTIVE -->
+  <div id="quizActive">
+    <div class="quiz-info-bar">
+      <div class="quiz-stat-display">
+        <span id="qNavCurrent">1</span>
+        <span>Question</span>
+      </div>
+      <div class="quiz-stat-display">
+        <span id="qTotal">10</span>
+        <span>Total</span>
+      </div>
+      <div class="quiz-stat-display">
+        <span id="qScore">0</span>
+        <span>Score</span>
+      </div>
+      <div class="quiz-stat-display">
+        <span id="qTimer">00:00</span>
+        <span>Time</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="endQuiz()" style="margin-left:auto">
+        <i class="fa fa-times"></i> Quit
+      </button>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div class="quiz-progress-bar-fill" id="quizProgressFill"></div>
+    </div>
+
+    <div class="quiz-container">
+      <div class="question-card" id="questionCard">
+        <div class="question-num" id="questionNum">Question 1 of 10</div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="explanation-box" id="explanationBox"></div>
+      </div>
+
+      <div class="quiz-nav-buttons">
+        <button class="btn btn-ghost" id="skipBtn" onclick="skipQuestion()">
+          <i class="fa fa-forward"></i> Skip
+        </button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+          Next <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="quizResult">
+    <div class="result-card visible" id="resultCard">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-score" id="resultScore">8/10</div>
+      <p class="result-grade" id="resultGrade">Excellent Performance!</p>
+      <div class="result-breakdown">
+        <div class="result-item">
+          <span class="result-item-num correct-c" id="correctCount">8</span>
+          <span class="result-item-label">Correct</span>
+        </div>
+        <div class="result-item">
+          <span class="result-item-num wrong-c" id="wrongCount">2</span>
+          <span class="result-item-label">Wrong</span>
+        </div>
+        <div class="result-item">
+          <span class="result-item-num" id="skippedCount">0</span>
+          <span class="result-item-label">Skipped</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="restartQuiz()">
+          <i class="fa fa-redo"></i> Retry Same Topic
+        </button>
+        <button class="btn btn-outline" onclick="goToSetup()">
+          <i class="fa fa-th"></i> Choose Another Topic
+        </button>
+        <a href="pyq.html" class="btn btn-ghost">
+          <i class="fa fa-history"></i> Go to PYQs
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>More Practice</h5>
+        <ul>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="thinkers.html">Thinkers</a></li>
+          <li><a href="mindmap.html">Mind Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 SocioPedia.</p></div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+<script>
+// ===== QUIZ DATA =====
+const quizData = {
+  marx: [
+    { q:"According to Marx, the 'base' of society consists of:", opts:["Law and politics","Culture and religion","Economic structure and relations of production","Education and family"], ans:2, exp:"Marx's base = Forces of Production + Relations of Production. The superstructure (law, politics, religion) is determined by this base." },
+    { q:"Which of the following is NOT one of Marx's four types of alienation?", opts:["Alienation from the product","Alienation from fellow workers","Alienation from political power","Alienation from species-being"], ans:2, exp:"Marx's 4 types: from product, from process/act of production, from fellow workers, and from species-being (Gattungswesen). Political power is not one of them." },
+    { q:"Marx's dialectical method was borrowed from:", opts:["Comte","Rousseau","Hegel","Spencer"], ans:2, exp:"Marx adapted Hegel's dialectical method but inverted it. While Hegel saw ideas driving history (idealism), Marx grounded history in material conditions (materialism)." },
+    { q:"'Religion is the opium of the people' — this quote comes from:", opts:["Max Weber","Émile Durkheim","Karl Marx","Louis Althusser"], ans:2, exp:"Karl Marx wrote this in Introduction to 'A Contribution to the Critique of Hegel's Philosophy of Right' (1844). He saw religion as providing false comfort to the exploited." },
+    { q:"Which concept explains why workers accept exploitative conditions as 'natural'?", opts:["Class consciousness","False consciousness","Collective conscience","Social stratification"], ans:1, exp:"False consciousness is when workers accept the capitalist ideology as natural and just, not recognizing their own exploitation. Class consciousness is when workers recognize their common exploited position." },
+    { q:"In Marxist theory, the mode of production that directly precedes capitalism is:", opts:["Slavery","Feudalism","Primitive communism","Socialism"], ans:1, exp:"Marx's historical stages: Primitive Communism → Slavery → Feudalism → Capitalism → Socialism → Communism. Feudalism directly precedes capitalism." },
+    { q:"The concept of 'surplus value' in Marx refers to:", opts:["Total value of commodities produced","Value extracted from workers beyond what they are paid","Interest earned by capitalists","Profit from trade"], ans:1, exp:"Surplus value is the difference between the value workers produce and the wages they receive. This surplus is appropriated by capitalists — the source of profit and exploitation." },
+    { q:"According to Marx, which class is the revolutionary class that will overthrow capitalism?", opts:["Bourgeoisie","Lumpenproletariat","Proletariat","Petty bourgeoisie"], ans:2, exp:"The proletariat (working class) is revolutionary because it is the most exploited class under capitalism and has the most to gain from revolution. The lumpenproletariat Marx considered unreliable." },
+    { q:"Gramsci's concept of 'hegemony' extends Marx's concept of:", opts:["Class struggle","Mode of production","Ideology and cultural control","Primitive accumulation"], ans:2, exp:"Antonio Gramsci extended Marx's notion of ideology to explain how the ruling class maintains dominance not just through force but through cultural consent — this is hegemony." },
+    { q:"Which work by Marx and Engels outlines the theory of historical materialism and class struggle most comprehensively in a political manifesto?", opts:["Das Kapital","The German Ideology","The Communist Manifesto","Economic and Philosophical Manuscripts"], ans:2, exp:"The Communist Manifesto (1848) famously opens 'The history of all hitherto existing society is the history of class struggles' and outlines materialist conception of history." }
+  ],
+  durkheim: [
+    { q:"Durkheim's concept of 'anomie' in relation to suicide refers to:", opts:["Excessive social integration","Breakdown of moral regulation","Too little social solidarity","Excessive religious constraint"], ans:1, exp:"Anomic suicide occurs when there is a breakdown of the regulatory norms that govern behavior — during economic crises or divorce, for example, leading to normlessness." },
+    { q:"In which of his works did Durkheim study Australian Aboriginal religion?", opts:["Division of Labour in Society","The Rules of Sociological Method","Suicide","The Elementary Forms of Religious Life"], ans:3, exp:"In 'The Elementary Forms of Religious Life' (1912), Durkheim studied the Arunta Aboriginal tribe's totemic religion to develop his theory that God = Society." },
+    { q:"Which type of social solidarity is characteristic of pre-industrial societies?", opts:["Organic solidarity","Anomic solidarity","Mechanical solidarity","Restitutive solidarity"], ans:2, exp:"Mechanical solidarity is based on likeness, a strong collective conscience, and repressive law. It characterizes pre-industrial societies. Industrial societies have organic solidarity based on interdependence." },
+    { q:"Durkheim describes 'altruistic suicide' as resulting from:", opts:["Too little integration","Too much regulation","Too much integration","Too little regulation"], ans:2, exp:"Altruistic suicide occurs when an individual is so integrated into the group that they sacrifice themselves for it — soldiers, those who commit sati, etc." },
+    { q:"Social facts must be treated 'as things' — this methodological rule belongs to:", opts:["Max Weber","Karl Marx","Auguste Comte","Emile Durkheim"], ans:3, exp:"In 'The Rules of Sociological Method' (1895), Durkheim argued social facts must be approached empirically — treated as external, objective things, not subjective ideas." },
+    { q:"Which of the following is an example of a 'non-material' social fact?", opts:["A court of law","Prison architecture","Collective conscience","Written legal codes"], ans:2, exp:"Non-material social facts include: collective conscience, social currents, moral values. Material social facts include courts, bureaucracies, and written laws." },
+    { q:"Durkheim argued that the 'forced division of labour' is:", opts:["Based on merit and talent","A natural evolution of industrial society","An unjust assignment of roles based on birth, not capacity","A feature of pre-modern societies only"], ans:2, exp:"Forced division of labour = roles assigned by ascription (birth/caste/gender), not talent. This creates dysfunction and anomie because talent is mismatched." },
+    { q:"Durkheim used the term 'collective effervescence' to describe:", opts:["Economic booms","The emotional energy generated in ritual gatherings","Class consciousness","Social stratification"], ans:1, exp:"Collective effervescence is the emotional intensity experienced during collective ritual events (religious ceremonies, national celebrations), which reinforces social solidarity." }
+  ],
+  weber: [
+    { q:"Weber's concept of 'Verstehen' means:", opts:["Verification of social facts","Interpretive understanding of social action","Value-freedom in research","Statistical measurement"], ans:1, exp:"Verstehen (German for 'understanding') is Weber's method of grasping the subjective meaning actors attach to their social actions — interpretive sociology." },
+    { q:"Which type of authority is based on the belief in the sanctity of time-honored rules?", opts:["Charismatic authority","Legal-rational authority","Traditional authority","Bureaucratic authority"], ans:2, exp:"Traditional authority derives from long-established customs and traditions — kings, patriarchs, tribal chiefs. People obey because 'it has always been done this way'." },
+    { q:"Weber's ideal type of bureaucracy does NOT include:", opts:["Impersonality","Hierarchy of authority","Social equality among officials","Written documentation"], ans:2, exp:"Weber's bureaucracy features: hierarchy, impersonality, fixed rules, merit-based appointment, written files, full-time officials. Social equality is NOT a feature — hierarchy is essential." },
+    { q:"The Protestant Ethic thesis argues that Calvinist beliefs promoted:", opts:["Community welfare over individual profit","Worldly asceticism and capital accumulation","Rejection of worldly pursuits","Collective ownership of property"], ans:1, exp:"Calvinist doctrine of predestination + 'calling' (Beruf) → worldly asceticism (hard work, frugality, not spending) → capital accumulation → spirit of capitalism." },
+    { q:"Which is an example of 'value-rational' (Wertrational) action?", opts:["A doctor attending emergency to earn money","A soldier dying for his country's honor","A person voting based on habit","A trader negotiating for profit"], ans:1, exp:"Wertrational action is motivated by values/ethics regardless of consequences — a soldier sacrificing life for honor, or a person donating to charity for moral reasons." },
+    { q:"According to Weber's three-dimensional stratification model, 'Stand' refers to:", opts:["Class position","Political party","Social honor/status","Economic power"], ans:2, exp:"Weber's three dimensions: Klasse (class = market position), Stand (status = social honor, prestige, lifestyle), Partei (party = organized political power)." },
+    { q:"Weber coined the term 'iron cage' (stahlhartes Gehäuse) to describe:", opts:["Prison systems','Capitalist rationalization trapping humans in bureaucratic structures","The rigid caste system","Colonial domination"], ans:1, exp:"The 'iron cage' metaphor describes how rationalization and bureaucratization of modern capitalism creates a dehumanizing, inescapable structure — Weber's pessimistic view of modernity." },
+    { q:"Which sociologist is associated with the concept of 'disenchantment of the world' (Entzauberung)?", opts:["Marx","Durkheim","Weber","Parsons"], ans:2, exp:"Weber described 'disenchantment of the world' — the process by which magic, mysticism, and religious meaning are replaced by science and rational calculation in modern society." }
+  ],
+  caste: [
+    { q:"Who wrote 'Homo Hierarchicus' — the famous study of the Indian caste system?", opts:["G.S. Ghurye","M.N. Srinivas","Louis Dumont","André Béteille"], ans:2, exp:"Louis Dumont's 'Homo Hierarchicus' (1966) argues Indian society is organized around the opposition of purity and impurity, with hierarchy as its organizing principle." },
+    { q:"The Dominant Caste concept was developed by:", opts:["B.R. Ambedkar","G.S. Ghurye","Louis Dumont","M.N. Srinivas"], ans:3, exp:"M.N. Srinivas developed the concept of 'dominant caste' — a caste that numerically preponderates, owns land, and wields political/economic power in a village." },
+    { q:"Ambedkar's 'Annihilation of Caste' (1936) argues that:", opts:["Caste should be reformed from within Hinduism","Varna system is acceptable; only untouchability must be removed","Caste must be completely annihilated; only social revolution will work","British administration can solve the caste problem"], ans:2, exp:"Ambedkar argued that caste cannot be reformed — it must be annihilated. The sacred texts (Shastras) that sanctify caste must be rejected. He disagreed with Gandhi's position." },
+    { q:"The Jajmani system refers to:", opts:["A system of land redistribution","A network of caste-based economic exchange in villages","A form of bonded labour in urban areas","An ancient form of taxation"], ans:1, exp:"The Jajmani system is a traditional arrangement where service castes (kamins) provide services to land-owning castes (jajmans) in exchange for payment in kind — a caste-based village economy." },
+    { q:"'Caste and Race in India' (1932) was written by:", opts:["M.N. Srinivas","André Béteille","G.S. Ghurye","B.R. Ambedkar"], ans:2, exp:"G.S. Ghurye wrote 'Caste and Race in India' — the first systematic sociological study of the Indian caste system, identifying six defining features." },
+    { q:"André Béteille's 'Caste, Class and Power' (1965) studied:", opts:["Mysore villages","Punjab kisan movements","A village in Tamil Nadu (Sripuram)","Urban Bombay"], ans:2, exp:"Béteille conducted fieldwork in Sripuram, Tamil Nadu, showing that caste, class, and power are analytically distinct but empirically overlapping in rural India." },
+    { q:"Constitutional provision that abolishes untouchability is:", opts:["Article 14","Article 17","Article 21","Article 25"], ans:1, exp:"Article 17 of the Indian Constitution abolishes untouchability and its practice in any form is punishable by law." },
+    { q:"Which movement, led by Ambedkar, asserted the right of Dalits to draw water from a public tank in 1927?", opts:["Temple Entry movement","Mahad Satyagraha","Table Mountain movement","Kaivartha uprising"], ans:1, exp:"The Mahad Satyagraha (1927) — Ambedkar led thousands of Dalits to the Chavdar tank in Mahad, Maharashtra, asserting their right to use public water — a landmark anti-caste movement." }
+  ],
+  research: [
+    { q:"Which research method involves the researcher joining the community being studied?", opts:["Non-participant observation","Survey method","Participant observation","Content analysis"], ans:2, exp:"Participant observation involves the researcher living within and actively participating in the community being studied — the most immersive qualitative method." },
+    { q:"Sampling where every member of the population has an equal chance of selection is called:", opts:["Purposive sampling","Snowball sampling","Cluster sampling","Random sampling"], ans:3, exp:"Random (probability) sampling ensures every member has an equal chance of selection — scientifically most valid for generalizable results." },
+    { q:"'Reliability' in research methodology means:", opts:["The research measures what it claims to measure","Consistent results if the study is repeated","The sample represents the population","Value-freedom of the researcher"], ans:1, exp:"Reliability = consistency. A reliable measure produces the same results when repeated under the same conditions. Validity = measuring what you claim to measure." },
+    { q:"Durkheim's study of suicide is a classic example of which research approach?", opts:["Qualitative, interpretivist","Positivist, quantitative","Phenomenological","Ethnomethodological"], ans:1, exp:"Durkheim's Suicide (1897) used official suicide statistics across countries and groups — a quintessential positivist, quantitative approach to prove sociology can be scientific." },
+    { q:"'Snowball sampling' is most suitable for studying:", opts:["Large representative populations","Hidden or marginalized populations","Religious institutions","Economic classes"], ans:1, exp:"Snowball sampling: existing participants recruit new ones. Best for hard-to-reach groups like drug users, sex workers, homeless — who form hidden populations." },
+    { q:"M.N. Srinivas conducted his famous fieldwork in which village?", opts:["Palanpur","Rampura (Mysore)","Sripuram","Shamirpet"], ans:1, exp:"M.N. Srinivas conducted fieldwork in Rampura village in Mysore (now Karnataka) — published as 'The Remembered Village' (1976)." },
+    { q:"'Hypothesis' in sociological research is:", opts:["A proven conclusion","A testable proposition about the relationship between variables","A research question","A statistical formula"], ans:1, exp:"A hypothesis is a testable, falsifiable proposition that specifies a relationship between variables. It guides data collection and analysis." }
+  ],
+  stratification: [
+    { q:"Davis and Moore argued that social stratification is:", opts:["A product of capitalism and therefore temporary","Universal, necessary, and functional for society","Harmful and should be eliminated","A feature only of class-based societies"], ans:1, exp:"Davis-Moore Thesis (1945): Stratification is universal and necessary — it ensures the most talented people fill the most important positions through differential rewards." },
+    { q:"T.H. Marshall's theory of citizenship identifies three types of rights in order:", opts:["Social → Political → Civil","Political → Civil → Social","Civil → Political → Social","Economic → Social → Political"], ans:2, exp:"T.H. Marshall: Civil rights (18th c.) → Political rights (19th c.) → Social rights (20th c.). This is the progression of citizenship rights in modern welfare states." },
+    { q:"'Relative deprivation' refers to:", opts:["Absolute poverty below survival level","Feeling deprived relative to a reference group","Deprivation of political rights","Economic inequality measured by Gini coefficient"], ans:1, exp:"Relative deprivation (Runciman) = the gap between what people have and what they feel they should have, relative to others. It drives social discontent even when absolute conditions improve." },
+    { q:"In Weber's model, 'class' is primarily determined by:", opts:["Birth and ascription","Political connections","Life chances in the market","Social honor and prestige"], ans:2, exp:"Weber: Class = market position and life chances. How much you can earn/command in the market. It is an economic category, distinct from status (honor) and party (power)." },
+    { q:"The term 'glass ceiling' in stratification refers to:", opts:["Transparent class boundaries","Invisible barriers preventing women and minorities from reaching top positions","Economic mobility in capitalist societies","Caste endogamy"], ans:1, exp:"Glass ceiling = invisible, informal barriers that prevent certain groups (women, minorities) from advancing to senior positions despite qualifications — feminist sociology concept." },
+    { q:"Which type of social mobility involves movement between generations (father to son)?", opts:["Intragenerational mobility","Horizontal mobility","Intergenerational mobility","Structural mobility"], ans:2, exp:"Intergenerational mobility compares a person's position with their parent's — did the child move up or down from father's class? It measures social mobility across generations." }
+  ],
+  'indian-movements': [
+    { q:"The Chipko Movement (1973) is associated with:", opts:["Anti-dam agitation in Narmada","Tribal rights in Jharkhand","Women hugging trees to prevent logging in Uttarakhand","Agricultural labor rights in Punjab"], ans:2, exp:"Chipko Movement — women of Chamoli (Uttarakhand) hugged trees to prevent commercial logging. 'Chipko' means 'to hug'. Led by Gaura Devi; associated with Sunderlal Bahuguna." },
+    { q:"The Narmada Bachao Andolan was primarily led by:", opts:["Aruna Roy","Vandana Shiva","Medha Patkar","P.V. Rajagopal"], ans:2, exp:"Medha Patkar led the NBA (1988 onwards), opposing the Sardar Sarovar Dam and demanding proper rehabilitation for displaced tribals and farmers." },
+    { q:"The Tebhaga Movement (1946) was a:", opts:["Women's movement in Rajasthan","Dalit rights movement","Sharecroppers' movement demanding 2/3 share in Bengal","Tribal autonomy movement in Jharkhand"], ans:2, exp:"Tebhaga ('two-thirds') movement: Bengal sharecroppers demanded 2/3 of crop instead of the traditional 1/2. Led by Kisan Sabha; suppressed by colonial authorities." },
+    { q:"'Dalit Panthers' was modeled on:", opts:["Indian National Congress","Black Panther Party of USA","African National Congress","Green Party of Germany"], ans:1, exp:"Dalit Panthers (1972, Maharashtra) was inspired by the Black Panther Party of the USA. Founded by Namdeo Dhasal, Raja Dhale, and J.V. Pawar — radical Dalit resistance movement." },
+    { q:"BSP (Bahujan Samaj Party) was founded by:", opts:["B.R. Ambedkar","Mayawati","Kanshi Ram","Jyotirao Phule"], ans:2, exp:"BSP was founded by Kanshi Ram in 1984, with the philosophy of social transformation through political power. Mayawati later led the party to become Chief Minister of UP four times." },
+    { q:"Ramachandra Guha's concept of 'Environmentalism of the Poor' emphasizes:", opts:["Luxury environmentalism of urban middle class","Environmental protection by corporate sector","Survival-based environmental activism of marginal communities","International environmental treaties"], ans:2, exp:"Guha argues that much of India's environmental activism is 'environmentalism of the poor' — driven by communities whose survival depends on natural resources (forest, water, land), not middle-class luxury concerns." },
+    { q:"The Shahada Movement (1972–75) in Maharashtra was primarily a:", opts:["Dalit movement","Tribal agricultural laborers' movement against forest contractors","Women's movement","Environmental movement"], ans:1, exp:"The Shahada Movement in Dhule district was led by Adivasis (Bhil tribe) demanding fair wages and end to exploitation by landlords and forest contractors. Connected to broader Shramik Mukti Dal." },
+    { q:"The Forest Rights Act (2006) primarily aims to:", opts:["Nationalize all forests","Give corporate access to forests","Recognize tribal communities' rights over forest land","Preserve forests without any human use"], ans:2, exp:"The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006 recognizes forest rights of tribal communities — correcting historical injustice of colonial forest laws." }
+  ],
+  mixed: [
+    { q:"Who is credited as the 'Father of Indian Sociology'?", opts:["B.R. Ambedkar","M.N. Srinivas","G.S. Ghurye","A.R. Desai"], ans:2, exp:"G.S. Ghurye (1893–1983) is considered the Father of Indian Sociology. He shaped the discipline at University of Bombay (Mumbai) and trained generations of sociologists including M.N. Srinivas." },
+    { q:"The concept of 'Glocalization' best describes:", opts:["Economic protectionism","Spread of local cultures globally","Global forms adapting to local contexts","Migration and diaspora formation"], ans:2, exp:"Glocalization = global + local. Roland Robertson coined it to describe how globally produced culture adapts to local contexts — McDonald's serving McAloo Tikki in India." },
+    { q:"Émile Durkheim's study of suicide used which country's data to show Protestants have higher suicide rates than Catholics?", opts:["France only","Germany only","European countries comparatively","USA only"], ans:2, exp:"Durkheim used comparative statistical data across France, Germany, England, Denmark, and other European nations to establish that Protestants show higher suicide rates due to weaker social integration." },
+    { q:"The demographic concept 'TFR' stands for:", opts:["Total Fertility Rate","Total Family Resources","Trans-national Family Ratio","Total Female Registration"], ans:0, exp:"TFR = Total Fertility Rate = average number of children born to a woman during her lifetime. India's TFR has declined from ~6 (1947) to ~2.0 (2023), near replacement level." },
+    { q:"Weber distinguished between 'class' and 'status' — which example best illustrates someone with HIGH status but LOW class?", opts:["A billionaire entrepreneur","A Brahmin village priest with little land or income","A successful IT professional","A high-ranking bureaucrat"], ans:1, exp:"A Brahmin priest may have extremely high ritual status (respect, prestige) but low economic class (limited income). This illustrates Weber's point that class and status are analytically distinct." },
+    { q:"'Sanskritization' does NOT involve:", opts:["Adopting customs of higher castes","Raising ritual status of a lower caste","Eliminating the hierarchy of the caste system","Changing food habits and ritual practices"], ans:2, exp:"Sanskritization allows lower castes to claim higher ritual status by emulating upper-caste practices, but it does NOT eliminate the hierarchy — it works within and reinforces the hierarchical system." },
+    { q:"The Mahad Satyagraha (1927) asserted:", opts:["Tribal land rights","Women's right to vote","Dalits' right to use public water source","Farmers' right to fair prices"], ans:2, exp:"The Mahad Satyagraha, led by B.R. Ambedkar, asserted Dalits' right to draw water from the Chavdar tank — a public facility — against caste-based restrictions in Maharashtra." },
+    { q:"Which economist's data on inequality in India showed that the top 1% captured most of income growth post-liberalization?", opts:["Amartya Sen","Jean Drèze","Thomas Piketty","Pranab Mukherjee"], ans:2, exp:"Thomas Piketty (and co-authors Lucas Chancel & Nitin Kumar Bharti) showed that India's top 1% captured a disproportionate share of income growth after 1991 liberalization, with inequality rising to colonial-era levels." },
+    { q:"The concept 'class consciousness' in Marxist theory means:", opts:["Awareness of one's economic position","Workers' collective awareness of their shared exploitation and common class interest","Upper-class cultural superiority","Social mobility aspirations"], ans:1, exp:"Class consciousness = workers recognizing their common position as an exploited class and organizing collectively against the capitalist class. Marx contrasted 'class in itself' (objective position) with 'class for itself' (conscious action)." },
+    { q:"Merton's concept of 'latent functions' refers to:", opts:["Intended consequences that are publicly recognized","Unintended and unrecognized consequences of social institutions","Dysfunctions of social systems","Political consequences of economic policies"], ans:1, exp:"Latent functions are unintended and unrecognized consequences. Manifest functions are intended and recognized. Example: latent function of schools = social networking and finding marriage partners." },
+    { q:"Which sociological perspective does Louis Dumont represent in his analysis of Indian caste?", opts:["Marxist","Structural-functionalist","Structuralist","Interactionist"], ans:2, exp:"Dumont uses a structuralist approach — identifying the binary opposition (purity vs impurity) as the deep structure that organizes the entire caste system, influenced by structural linguistics." },
+    { q:"The 'Jajmani system' was primarily described by which scholar?", opts:["Oscar Lewis","M.N. Srinivas","William H. Wiser","Louis Dumont"], ans:2, exp:"William H. Wiser described the Jajmani system in 'The Hindu Jajmani System' (1936) as a system of economic exchange between caste groups in North Indian villages through ritual obligations." },
+    { q:"'Mechanical solidarity' breaks down when:", opts:["Industrialization and specialization increase","Political oppression increases","Migration decreases","Education quality improves"], ans:0, exp:"As industrialization increases, society transitions from mechanical solidarity (based on sameness) to organic solidarity (based on interdependence). Division of labour specialization weakens the collective conscience." },
+    { q:"Which of the following is an example of 'push factor' in rural-urban migration?", opts:["Better wages in cities","Availability of education in cities","Poverty and unemployment in villages","Better healthcare in cities"], ans:2, exp:"Push factors drive people away from rural areas: poverty, drought, unemployment, caste discrimination. Pull factors attract to cities: jobs, education, healthcare, anonymity." },
+    { q:"The term 'Communalism' in Indian social science context refers to:", opts:["Community ownership of property","Political mobilization based on religious identity","Collective living arrangements","Municipal governance"], ans:1, exp:"Communalism in India = an ideology that claims religious communities have distinct, opposed political interests. It leads to collective violence and strengthens religious identity as political identity." }
+  ]
+};
+
+// ===== QUIZ ENGINE =====
+let currentTopic = null;
+let currentQuestions = [];
+let currentQIndex = 0;
+let score = 0;
+let skipped = 0;
+let answered = 0;
+let selectedOption = null;
+let timerInterval = null;
+let totalSeconds = 0;
+let isAnswered = false;
+
+function startQuiz(topic) {
+  currentTopic = topic;
+  currentQuestions = shuffle([...quizData[topic]]);
+  currentQIndex = 0;
+  score = 0;
+  skipped = 0;
+  answered = 0;
+  totalSeconds = 0;
+
+  document.getElementById('quizSetup').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizActive').style.display = 'block';
+
+  document.getElementById('qTotal').textContent = currentQuestions.length;
+
+  startTimer();
+  renderQuestion();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    totalSeconds++;
+    const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+    const s = String(totalSeconds % 60).padStart(2, '0');
+    document.getElementById('qTimer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentQIndex];
+  isAnswered = false;
+  selectedOption = null;
+
+  document.getElementById('questionNum').textContent = `Question ${currentQIndex + 1} of ${currentQuestions.length}`;
+  document.getElementById('qNavCurrent').textContent = currentQIndex + 1;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('explanationBox').classList.remove('visible');
+  document.getElementById('explanationBox').innerHTML = '';
+
+  const opts = document.getElementById('optionsGrid');
+  const letters = ['A', 'B', 'C', 'D'];
+  opts.innerHTML = q.opts.map((opt, i) => `
+    <button class="option-btn" onclick="selectOption(${i}, this)" id="opt-${i}">
+      <span class="option-label">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  // Progress
+  const pct = (currentQIndex / currentQuestions.length) * 100;
+  document.getElementById('quizProgressFill').style.width = pct + '%';
+
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('skipBtn').disabled = false;
+}
+
+function selectOption(optIdx, btn) {
+  if (isAnswered) return;
+  isAnswered = true;
+  selectedOption = optIdx;
+  const q = currentQuestions[currentQIndex];
+
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  document.getElementById('skipBtn').disabled = true;
+
+  if (optIdx === q.ans) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('qScore').textContent = score;
+    showToast('Correct! ✨', 'success');
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById(`opt-${q.ans}`).classList.add('correct');
+    showToast('Incorrect', 'error');
+  }
+
+  const expBox = document.getElementById('explanationBox');
+  expBox.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+  expBox.classList.add('visible');
+  answered++;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex >= currentQuestions.length) {
+    endQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function skipQuestion() {
+  skipped++;
+  currentQIndex++;
+  if (currentQIndex >= currentQuestions.length) {
+    endQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function endQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quizActive').style.display = 'none';
+
+  const total = currentQuestions.length;
+  const wrong = total - score - skipped;
+
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('resultScore').textContent = `${score}/${total}`;
+  document.getElementById('correctCount').textContent = score;
+  document.getElementById('wrongCount').textContent = wrong < 0 ? 0 : wrong;
+  document.getElementById('skippedCount').textContent = skipped;
+
+  const pct = Math.round((score / total) * 100);
+  let emoji, grade;
+  if (pct >= 90) { emoji = '🏆'; grade = 'Outstanding! IAS material!'; }
+  else if (pct >= 75) { emoji = '🎉'; grade = 'Excellent! Keep it up!'; }
+  else if (pct >= 60) { emoji = '👍'; grade = 'Good performance. Review weak areas.'; }
+  else if (pct >= 40) { emoji = '📖'; grade = 'Average. More revision needed.'; }
+  else { emoji = '💪'; grade = 'Keep studying. You\'ll improve!'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultGrade').textContent = grade;
+
+  // Save to localStorage
+  const scores = JSON.parse(localStorage.getItem('socioQuizScores') || '[]');
+  scores.unshift({ topic: currentTopic, score, total, date: new Date().toLocaleDateString() });
+  localStorage.setItem('socioQuizScores', JSON.stringify(scores.slice(0, 10)));
+}
+
+function restartQuiz() {
+  startQuiz(currentTopic);
+}
+
+function goToSetup() {
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizSetup').style.display = 'block';
+}
+
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  toastMsg.textContent = msg;
+  toast.className = 'toast visible ' + (type || 'info');
+  setTimeout(() => toast.classList.remove('visible'), 2000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sociological Thinkers – UPSC Sociology | SocioPedia</title>
+  <meta name="description" content="In-depth profiles of UPSC Sociology thinkers – Karl Marx, Emile Durkheim, Max Weber, Talcott Parsons, Robert Merton, GH Mead and Indian sociologists." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .thinkers-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .thinker-filter-bar { display:flex; gap:0.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .thinker-section-divider {
+      font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em;
+      color:var(--text-muted); background:var(--bg-surface); border:1px solid var(--border-color);
+      border-radius:var(--radius-full); padding:4px 16px; margin:2rem 0 1.5rem; display:inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="paper1.html" class="nav-link">Paper I</a></li>
+      <li><a href="paper2.html" class="nav-link">Paper II</a></li>
+      <li><a href="thinkers.html" class="nav-link active">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-tags">
+      <span class="tag" onclick="searchFor('Karl Marx')">Karl Marx</span>
+      <span class="tag" onclick="searchFor('Durkheim')">Durkheim</span>
+      <span class="tag" onclick="searchFor('Weber')">Weber</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="page-hero" style="background:linear-gradient(135deg,#0a0a0f 0%,#1a0c28 50%,#0a0a1a 100%)">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge">Sociological Giants</div>
+    <h1><span class="gradient-text">Thinkers</span> of Sociology</h1>
+    <p>Deep-dive into the minds who built the science of society — from Marx's class conflict to Durkheim's social facts and Weber's interpretive sociology.</p>
+  </div>
+</section>
+
+<div class="thinkers-page">
+  <!-- Filter Bar -->
+  <div class="thinker-filter-bar animate-on-scroll">
+    <button class="filter-btn active" onclick="filterThinkers('all', this)">All Thinkers</button>
+    <button class="filter-btn" onclick="filterThinkers('classical', this)">Classical</button>
+    <button class="filter-btn" onclick="filterThinkers('modern', this)">Modern</button>
+    <button class="filter-btn" onclick="filterThinkers('indian', this)">Indian</button>
+    <button class="filter-btn" onclick="filterThinkers('paper1', this)">Paper I</button>
+    <button class="filter-btn" onclick="filterThinkers('paper2', this)">Paper II</button>
+  </div>
+
+  <!-- ===== KARL MARX ===== -->
+  <div class="thinker-section-divider">Classical – Paper I</div>
+  <div class="thinker-full-card animate-on-scroll" id="marx" data-categories="classical paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#ef4444; background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3)">K.M</div>
+      <div class="thinker-card-meta">
+        <h3>Karl Marx</h3>
+        <p class="years">1818–1883 · German Philosopher & Economist</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Historical Materialism</span>
+          <span class="thinker-tag">Class Conflict</span>
+          <span class="thinker-tag">Alienation</span>
+          <span class="thinker-tag">Capitalism Critique</span>
+          <span class="thinker-tag">Mode of Production</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="marx" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Core Philosophy</h4>
+      <p class="body-text">Marx's sociology is grounded in <strong>materialism</strong> — the belief that the material conditions of life (economic structure) determine social consciousness and institutions. This contrasts with idealism (Hegel), which held that ideas drive history. Marx inverted Hegel: <em>"It is not the consciousness of men that determines their being, but their social being that determines their consciousness."</em></p>
+
+      <h4 class="thinker-section-title">Historical Materialism</h4>
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-industry"></i> Modes of Production</h4>
+          <ul>
+            <li><strong>Forces of Production:</strong> Technology, labor power, raw materials</li>
+            <li><strong>Relations of Production:</strong> Social relations between people in production (owner vs worker)</li>
+            <li>Together these form the <strong>economic base (infrastructure)</strong></li>
+            <li>The base determines the <strong>superstructure:</strong> law, religion, state, culture, ideology</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-sync-alt"></i> Historical Stages</h4>
+          <ul>
+            <li>Primitive Communism → Slavery → Feudalism → Capitalism → Socialism → Communism</li>
+            <li>Each mode of production eventually contradicts its relations of production</li>
+            <li>This tension drives <strong>class conflict</strong> → historical change</li>
+            <li>Capitalism will inevitably collapse due to its internal contradictions</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="thinker-section-title">Class and Class Conflict</h4>
+      <div class="concept-box" style="border-color:rgba(239,68,68,0.3)">
+        <h4><i class="fa fa-users-slash"></i> Two Main Classes Under Capitalism</h4>
+        <div class="content-grid" style="margin-top:1rem">
+          <div style="font-size:0.875rem; color:var(--text-secondary)">
+            <strong style="color:#ef4444">Bourgeoisie (Capitalists)</strong><br/>
+            Own means of production; extract surplus value from workers; control the state and ideology; a minority but dominant<br/><br/>
+            <strong style="color:var(--primary-light)">Proletariat (Workers)</strong><br/>
+            Sell labor power to survive; alienated from product, process, and fellow workers; majority of society; revolutionary class
+          </div>
+        </div>
+      </div>
+
+      <h4 class="thinker-section-title">Alienation (Entfremdung)</h4>
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-unlink"></i> 4 Types of Alienation</h4>
+          <ul>
+            <li><strong>From the product:</strong> Object created belongs to capitalist</li>
+            <li><strong>From the act of production:</strong> Work is coerced, not creative</li>
+            <li><strong>From species-being:</strong> Humans reduced to animal-like existence</li>
+            <li><strong>From other people:</strong> Competition replaces human solidarity</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-eye-slash"></i> False Consciousness & Ideology</h4>
+          <ul>
+            <li>Workers accept capitalist ideology as "natural"</li>
+            <li>Religion, law, nationalism are ideological tools of bourgeoisie</li>
+            <li><strong>Base-superstructure relationship:</strong> Economic base → legal, political, cultural superstructure</li>
+            <li>Gramsci extended this with concept of Hegemony</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="thinker-quote">
+        <blockquote>"The history of all hitherto existing society is the history of class struggles. Freeman and slave, patrician and plebeian, lord and serf, guild-master and journeyman — in a word, oppressor and oppressed."</blockquote>
+        <cite>— Karl Marx & Friedrich Engels, The Communist Manifesto (1848)</cite>
+      </div>
+
+      <h4 class="thinker-section-title">Critique of Marx</h4>
+      <div class="key-points-box">
+        <h4><i class="fa fa-exclamation-triangle"></i> Key Criticisms</h4>
+        <ul class="key-points-list">
+          <li><strong>Weber:</strong> Status and power are autonomous; not reducible to economic class</li>
+          <li><strong>Dahrendorf:</strong> Authority, not property, is the key source of conflict</li>
+          <li><strong>Plural elites:</strong> No single ruling class — power is dispersed</li>
+          <li><strong>Parsons:</strong> Society is not always in conflict; consensus and integration are primary</li>
+          <li>Historical failure: Communist revolution occurred in Russia (agrarian), not advanced capitalist societies</li>
+          <li>Reduction of all social phenomena to economic factors = economic determinism</li>
+        </ul>
+      </div>
+
+      <div class="pyq-box">
+        <h4><i class="fa fa-star"></i> PYQs on Karl Marx</h4>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Explain Marx's concept of historical materialism and how it helps in understanding social change.</p>
+        </div>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2021</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Discuss the concept of alienation as developed by Marx. Is alienation still relevant in contemporary society?</p>
+        </div>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2019</span><span class="pyq-marks">10 Marks</span></div>
+          <p class="pyq-q">How does Marx explain the relationship between base and superstructure?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EMILE DURKHEIM ===== -->
+  <div class="thinker-full-card animate-on-scroll" id="durkheim" data-categories="classical paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#6366f1; background:rgba(99,102,241,0.1); border-color:rgba(99,102,241,0.3)">É.D</div>
+      <div class="thinker-card-meta">
+        <h3>Émile Durkheim</h3>
+        <p class="years">1858–1917 · French Sociologist – Father of Modern Sociology</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Social Facts</span>
+          <span class="thinker-tag">Division of Labour</span>
+          <span class="thinker-tag">Suicide Study</span>
+          <span class="thinker-tag">Religion</span>
+          <span class="thinker-tag">Positivism</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="durkheim" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Social Facts</h4>
+      <p class="body-text">Durkheim's most important methodological contribution was the concept of <strong>social facts</strong> — ways of acting, thinking, and feeling external to individuals that exercise coercive power over them. Social facts must be treated as things (<em>choses</em>) and studied scientifically.</p>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-database"></i> Types of Social Facts</h4>
+          <ul>
+            <li><strong>Material Social Facts:</strong> Concrete structures — architecture, law, bureaucracy</li>
+            <li><strong>Non-material Social Facts:</strong> Norms, values, collective conscience, culture</li>
+            <li><strong>Collective Conscience:</strong> Totality of shared beliefs and sentiments — holds society together</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-link"></i> Division of Labour</h4>
+          <ul>
+            <li><strong>Mechanical Solidarity:</strong> Pre-division — similarity, uniformity, strong collective conscience</li>
+            <li><strong>Organic Solidarity:</strong> Post-division — interdependence, specialization, individual rights</li>
+            <li><strong>Anomie:</strong> When DOL is unregulated — moral rules break down</li>
+            <li><strong>Forced DOL:</strong> Injustice — talent mismatched to role</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="thinker-section-title">Suicide Study (1897) – A Masterclass in Sociological Method</h4>
+      <p class="body-text">Durkheim chose suicide — seemingly the most individual act — to prove that social forces shape individual behavior. Using official statistics across European countries, he showed suicide rates varied with social integration and moral regulation.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead><tr><th>Type</th><th>Cause</th><th>Integration</th><th>Regulation</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Egoistic</td><td>Low social integration</td><td>Too Low</td><td>Normal</td><td>Higher among Protestants than Catholics</td></tr>
+            <tr><td>Altruistic</td><td>Excessive integration</td><td>Too High</td><td>Normal</td><td>Soldiers sacrificing life; Sati</td></tr>
+            <tr><td>Anomic</td><td>Low moral regulation</td><td>Normal</td><td>Too Low</td><td>During economic crashes, divorces</td></tr>
+            <tr><td>Fatalistic</td><td>Excessive regulation</td><td>Normal</td><td>Too High</td><td>Slaves; prisoners</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="thinker-quote">
+        <blockquote>"Man cannot live without attachment to some object which transcends and survives him."</blockquote>
+        <cite>— Émile Durkheim, Suicide (1897)</cite>
+      </div>
+
+      <div class="pyq-box">
+        <h4><i class="fa fa-star"></i> PYQs on Durkheim</h4>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Explain Durkheim's theory of suicide. How does he use statistics to establish sociology as a science?</p>
+        </div>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">What are social facts? How does Durkheim distinguish between different types of social facts?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAX WEBER ===== -->
+  <div class="thinker-full-card animate-on-scroll" id="weber" data-categories="classical paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#8b5cf6; background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3)">M.W</div>
+      <div class="thinker-card-meta">
+        <h3>Max Weber</h3>
+        <p class="years">1864–1920 · German Sociologist</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Social Action</span>
+          <span class="thinker-tag">Authority Types</span>
+          <span class="thinker-tag">Bureaucracy</span>
+          <span class="thinker-tag">Protestant Ethic</span>
+          <span class="thinker-tag">Verstehen</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="weber" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Social Action and Verstehen</h4>
+      <p class="body-text">Weber defined sociology as the science that aims at the <strong>interpretive understanding (Verstehen)</strong> of social action. Unlike Durkheim's structural approach, Weber emphasizes the subjective meaning that individuals attach to their behavior.</p>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-arrows-alt"></i> Types of Social Action</h4>
+          <ul>
+            <li><strong>Traditional:</strong> Customary, habitual action</li>
+            <li><strong>Affective (Emotional):</strong> Based on feelings and emotions</li>
+            <li><strong>Value-Rational (Wertrational):</strong> Action based on values/ethics regardless of consequences</li>
+            <li><strong>Instrumentally Rational (Zweckrational):</strong> Calculated means to achieve specific ends</li>
+            <li>Modernity is characterized by a shift towards instrumental rationality</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-ruler"></i> Ideal Types</h4>
+          <ul>
+            <li>Analytical mental construct — not an average or real type</li>
+            <li>Used to compare and analyze social phenomena</li>
+            <li>Abstracts key features to an extreme/pure form</li>
+            <li><strong>Examples:</strong> Ideal type of bureaucracy, capitalism, authority</li>
+            <li>Tool for causal explanation in social sciences</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="thinker-section-title">Bureaucracy – Ideal Type</h4>
+      <div class="key-points-box">
+        <h4><i class="fa fa-building"></i> Features of Ideal-Type Bureaucracy</h4>
+        <ul class="key-points-list">
+          <li>Fixed jurisdictional areas governed by rules and laws</li>
+          <li>Clear <strong>hierarchy of authority</strong> — each office under control of a higher one</li>
+          <li><strong>Impersonality:</strong> Work is done without personal bias</li>
+          <li>Officials are <strong>technically qualified</strong> — hired on merit</li>
+          <li>Written documented files (documents are the basis of administration)</li>
+          <li>Officials have a <strong>career</strong> — promotion based on merit/seniority</li>
+          <li><strong>Critique (Merton):</strong> Bureaucracy creates "trained incapacity" — officials follow rules even when counterproductive</li>
+        </ul>
+      </div>
+
+      <h4 class="thinker-section-title">Protestant Ethic & Spirit of Capitalism</h4>
+      <p class="body-text">Weber's masterwork (1905) argued that <strong>Calvinist religious ethics</strong> (predestination, worldly asceticism, calling/Beruf) provided the <em>cultural/spiritual conditions</em> for the emergence of rational capitalism in Western Europe. This was a refutation of Marx's economic determinism — ideas can drive economic change.</p>
+
+      <div class="thinker-quote">
+        <blockquote>"The Puritan wanted to work in a calling; we are forced to do so. For when asceticism was carried out of monastic cells into everyday life... it did its part in building the tremendous cosmos of the modern economic order."</blockquote>
+        <cite>— Max Weber, The Protestant Ethic and the Spirit of Capitalism (1905)</cite>
+      </div>
+
+      <div class="pyq-box">
+        <h4><i class="fa fa-star"></i> PYQs on Weber</h4>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Explain Weber's concept of social action and how it forms the basis of his sociology.</p>
+        </div>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Discuss Weber's typology of authority. Is charismatic authority possible in a modern democratic state?</p>
+        </div>
+        <div class="pyq-item">
+          <div class="pyq-meta"><span class="pyq-year">2020</span><span class="pyq-marks">20 Marks</span></div>
+          <p class="pyq-q">Critically examine Weber's thesis on the Protestant Ethic and the Spirit of Capitalism.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TALCOTT PARSONS ===== -->
+  <div class="thinker-full-card animate-on-scroll" id="parsons" data-categories="classical modern paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#06b6d4; background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3)">T.P</div>
+      <div class="thinker-card-meta">
+        <h3>Talcott Parsons</h3>
+        <p class="years">1902–1979 · American Sociologist</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Social System</span>
+          <span class="thinker-tag">AGIL Schema</span>
+          <span class="thinker-tag">Pattern Variables</span>
+          <span class="thinker-tag">Structural Functionalism</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="parsons" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Social System & AGIL Schema</h4>
+      <p class="body-text">Parsons argued that all social systems must perform <strong>four functional imperatives</strong> to survive — the AGIL schema. These are performed by differentiated subsystems of society.</p>
+
+      <div class="content-grid">
+        <div class="content-card" style="border-color:rgba(6,182,212,0.3)">
+          <h4><i class="fa fa-sitemap" style="color:var(--accent)"></i> AGIL Functional Prerequisites</h4>
+          <ul>
+            <li><strong>A – Adaptation:</strong> Economic system adapts to environment; acquires resources</li>
+            <li><strong>G – Goal Attainment:</strong> Political system defines and pursues collective goals</li>
+            <li><strong>I – Integration:</strong> Legal/social institutions integrate parts of society</li>
+            <li><strong>L – Latency (Pattern Maintenance):</strong> Family/religion maintain cultural patterns and values</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-arrows-left-right"></i> Pattern Variables</h4>
+          <ul>
+            <li>Dichotomous choices actors face in social situations</li>
+            <li><strong>Affectivity vs Affective Neutrality</strong></li>
+            <li><strong>Ascription vs Achievement</strong></li>
+            <li><strong>Particularism vs Universalism</strong></li>
+            <li><strong>Diffuseness vs Specificity</strong></li>
+            <li>Traditional→Modern = shift toward neutrality, achievement, universalism, specificity</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="upsc-note-box">
+        <h4><i class="fa fa-pencil"></i> UPSC Notes – Critique of Parsons</h4>
+        <ul>
+          <li><strong>Mills & Dahrendorf:</strong> Too conservative — ignores conflict and power</li>
+          <li><strong>Feminist critique:</strong> Justifies sexual division of labour as "functional"</li>
+          <li>Over-emphasis on consensus; under-emphasis on change, power, conflict</li>
+          <li><strong>Gouldner:</strong> "Coming Crisis of Western Sociology" — functionalism serves status quo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ROBERT K MERTON ===== -->
+  <div class="thinker-full-card animate-on-scroll" id="merton" data-categories="modern paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#10b981; background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.3)">R.M</div>
+      <div class="thinker-card-meta">
+        <h3>Robert K. Merton</h3>
+        <p class="years">1910–2003 · American Sociologist</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Middle Range Theory</span>
+          <span class="thinker-tag">Manifest & Latent Functions</span>
+          <span class="thinker-tag">Anomie</span>
+          <span class="thinker-tag">Reference Groups</span>
+          <span class="thinker-tag">Deviance</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="merton" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Middle Range Theory</h4>
+      <p class="body-text">Merton critiqued Parsons's grand theory as too abstract and Marx's grand narratives as too general. He advocated <strong>middle range theories</strong> — theories that are between specific hypotheses and universal grand theories. Examples: reference group theory, anomie theory, theory of role strain.</p>
+
+      <h4 class="thinker-section-title">Manifest & Latent Functions</h4>
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-eye"></i> Manifest Functions</h4>
+          <ul>
+            <li>Intended, recognized consequences</li>
+            <li>What institutions are designed to do</li>
+            <li><strong>Example:</strong> School's manifest function = education</li>
+            <li>Functional for the system; recognized by participants</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-eye-slash"></i> Latent Functions</h4>
+          <ul>
+            <li>Unintended, unrecognized consequences</li>
+            <li><strong>Example:</strong> School's latent function = socialization, social networking, finding marriage partners</li>
+            <li>Reveals what sociology can add to common knowledge</li>
+            <li><strong>Dysfunctions:</strong> Negative consequences for social system</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 class="thinker-section-title">Anomie and Deviance (Strain Theory)</h4>
+      <p class="body-text">Merton reformulated Durkheim's anomie. He argued that deviance arises from a <strong>disjunction between culturally defined goals</strong> (success, wealth) and <strong>institutionally approved means</strong> (education, work) to achieve them.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead><tr><th>Adaptation Mode</th><th>Goals</th><th>Means</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Conformity</td><td>Accept</td><td>Accept</td><td>Working hard to earn money</td></tr>
+            <tr><td>Innovation</td><td>Accept</td><td>Reject</td><td>Criminal who wants wealth but uses crime</td></tr>
+            <tr><td>Ritualism</td><td>Reject</td><td>Accept</td><td>Bureaucrat who follows rules but has no ambition</td></tr>
+            <tr><td>Retreatism</td><td>Reject</td><td>Reject</td><td>Drug addicts, dropouts</td></tr>
+            <tr><td>Rebellion</td><td>Replace</td><td>Replace</td><td>Revolutionaries (new goals and means)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GH MEAD ===== -->
+  <div class="thinker-full-card animate-on-scroll" id="mead" data-categories="classical modern paper1">
+    <div class="thinker-card-header">
+      <div class="thinker-card-avatar" style="color:#f59e0b; background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.3)">G.M</div>
+      <div class="thinker-card-meta">
+        <h3>George Herbert Mead</h3>
+        <p class="years">1863–1931 · American Philosopher & Sociologist</p>
+        <div class="thinker-tags">
+          <span class="thinker-tag">Symbolic Interactionism</span>
+          <span class="thinker-tag">Self & Identity</span>
+          <span class="thinker-tag">I and Me</span>
+          <span class="thinker-tag">Mind, Self & Society</span>
+        </div>
+      </div>
+      <button class="bookmark-btn" data-topic="mead" style="margin-left:auto"><i class="fa-regular fa-bookmark"></i></button>
+    </div>
+    <div class="thinker-card-body">
+      <h4 class="thinker-section-title">Self and Identity</h4>
+      <p class="body-text">Mead's key contribution is the theory of <strong>self</strong> — the self is not present at birth but develops through social experience and interaction. The self has two components: the <strong>"I"</strong> (the acting self — spontaneous, creative) and the <strong>"Me"</strong> (the socialized self — the social attitudes of others internalized).</p>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <h4><i class="fa fa-baby"></i> Development of Self</h4>
+          <ul>
+            <li><strong>Play Stage:</strong> Child takes role of one other person at a time (playing "mommy")</li>
+            <li><strong>Game Stage:</strong> Learns to take role of many others simultaneously (team sport)</li>
+            <li><strong>Generalized Other:</strong> Internalized attitudes of the community as a whole</li>
+            <li>Self develops through taking the role of the other</li>
+          </ul>
+        </div>
+        <div class="content-card">
+          <h4><i class="fa fa-sign-language"></i> Symbolic Interactionism</h4>
+          <ul>
+            <li>Humans act on the basis of <strong>meanings</strong></li>
+            <li>Meanings arise through social interaction</li>
+            <li>Meanings are modified in interpretive process</li>
+            <li>Society is created and maintained through continuous symbolic interaction</li>
+            <li>Blumer formalized Mead's ideas into symbolic interactionism</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INDIAN THINKERS SECTION ===== -->
+  <div class="thinker-section-divider">Indian Thinkers – Paper II</div>
+
+  <div class="content-grid animate-on-scroll" id="indian-thinkers" data-categories="indian paper2">
+    <div class="content-card" style="border-color:rgba(99,102,241,0.3)">
+      <h4><i class="fa fa-scroll" style="color:#6366f1"></i> GS Ghurye (1893–1983)</h4>
+      <ul>
+        <li>Father of Indian Sociology</li>
+        <li>Indological approach using sacred texts</li>
+        <li>Defined 6 features of caste system</li>
+        <li>Tribes as "backward Hindus"</li>
+        <li>Books: "Caste and Race in India" (1932)</li>
+      </ul>
+    </div>
+    <div class="content-card" style="border-color:rgba(16,185,129,0.3)">
+      <h4><i class="fa fa-binoculars" style="color:#10b981"></i> MN Srinivas (1916–1999)</h4>
+      <ul>
+        <li>Fieldwork sociology; village studies (Rampura)</li>
+        <li>Concepts: Dominant Caste, Sanskritization, Westernization</li>
+        <li>"Book View vs. Field View" debate</li>
+        <li>Books: "Religion and Society Among the Coorgs" (1952)</li>
+      </ul>
+    </div>
+    <div class="content-card" style="border-color:rgba(139,92,246,0.3)">
+      <h4><i class="fa fa-fist-raised" style="color:#8b5cf6"></i> BR Ambedkar (1891–1956)</h4>
+      <ul>
+        <li>Anti-caste scholar and activist</li>
+        <li>Caste as a division of labourers</li>
+        <li>"Annihilation of Caste" (1936) — most powerful critique of caste</li>
+        <li>Conversion to Buddhism as social movement</li>
+        <li>Father of Indian Constitution</li>
+      </ul>
+    </div>
+    <div class="content-card" style="border-color:rgba(245,158,11,0.3)">
+      <h4><i class="fa fa-balance-scale" style="color:#f59e0b"></i> André Béteille (b.1934)</h4>
+      <ul>
+        <li>Comparative sociologist; Béteille's approach to inequality</li>
+        <li>Caste, Class & Power — three distinct but overlapping hierarchies in India</li>
+        <li>Critiqued both Dumont's holism and Ambedkar's reductionism</li>
+        <li>Books: "Caste, Class and Power" (1965)</li>
+      </ul>
+    </div>
+    <div class="content-card" style="border-color:rgba(239,68,68,0.3)">
+      <h4><i class="fa fa-hammer" style="color:#ef4444"></i> AR Desai (1915–1994)</h4>
+      <ul>
+        <li>Marxist sociologist of India</li>
+        <li>Colonial capitalism shaped Indian social structure</li>
+        <li>"Social Background of Indian Nationalism" (1948)</li>
+        <li>Critique of Indian state and capitalist class</li>
+      </ul>
+    </div>
+    <div class="content-card" style="border-color:rgba(6,182,212,0.3)">
+      <h4><i class="fa fa-globe" style="color:#06b6d4"></i> Yogendra Singh (b.1932)</h4>
+      <ul>
+        <li>Modernization of Indian Tradition</li>
+        <li>Three components of modernization: scientific rationalism, individualism, universal humanity</li>
+        <li>India's modernization is civilizationally embedded</li>
+        <li>Books: "Modernization of Indian Tradition" (1973)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Thinker Comparison -->
+  <div class="mindmap-section animate-on-scroll">
+    <div class="mindmap-title"><i class="fa fa-project-diagram"></i> Quick Comparison – Classical Thinkers</div>
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Dimension</th><th>Marx</th><th>Durkheim</th><th>Weber</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Focus</td><td>Class conflict, capitalism</td><td>Social solidarity, social facts</td><td>Social action, meaning</td></tr>
+          <tr><td>Method</td><td>Historical materialism</td><td>Positivism, statistics</td><td>Verstehen, ideal types</td></tr>
+          <tr><td>View of Society</td><td>Conflict, exploitation</td><td>Consensus, integration</td><td>Multiple rationalities</td></tr>
+          <tr><td>Social Change</td><td>Revolution through class conflict</td><td>Gradual evolution (solidarity types)</td><td>Rationalization of the world</td></tr>
+          <tr><td>Religion</td><td>Opium of masses; ideological tool</td><td>Sacred-Profane; reinforces solidarity</td><td>Protestant ethic drove capitalism</td></tr>
+          <tr><td>Key Book</td><td>Das Kapital (1867)</td><td>Suicide (1897)</td><td>Economy & Society (1922)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Thinkers</h5>
+        <ul>
+          <li><a href="#marx">Karl Marx</a></li>
+          <li><a href="#durkheim">Emile Durkheim</a></li>
+          <li><a href="#weber">Max Weber</a></li>
+          <li><a href="#parsons">Talcott Parsons</a></li>
+          <li><a href="#merton">Robert Merton</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="paper1.html">Paper I</a></li>
+          <li><a href="paper2.html">Paper II</a></li>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SocioPedia. Built for UPSC aspirants.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+<script>
+function filterThinkers(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.thinker-full-card, #indian-thinkers').forEach(card => {
+    if (category === 'all') {
+      card.style.display = '';
+    } else {
+      const cats = card.dataset.categories || '';
+      card.style.display = cats.includes(category) ? '' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

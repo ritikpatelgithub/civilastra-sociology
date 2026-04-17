@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Maps – UPSC Sociology Visual Revision | SocioPedia</title>
+  <meta name="description" content="Visual mind maps for UPSC Sociology Optional revision. Topic-wise concept maps for Marx, Durkheim, Weber, Caste, Social Change and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .mindmap-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .mm-nav { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .mm-card { display: none; }
+    .mm-card.active { display: block; animation: fadeIn 0.4s ease; }
+    .branch-color-1 { --b-color: var(--primary); }
+    .branch-color-2 { --b-color: var(--secondary); }
+    .branch-color-3 { --b-color: var(--accent); }
+    .branch-color-4 { --b-color: var(--success); }
+    .branch-color-5 { --b-color: var(--warning); }
+    .branch-color-6 { --b-color: var(--danger); }
+    .mindmap-branch.branch-color-1 { border-color: rgba(99,102,241,0.3); background: rgba(99,102,241,0.05); }
+    .mindmap-branch.branch-color-2 { border-color: rgba(139,92,246,0.3); background: rgba(139,92,246,0.05); }
+    .mindmap-branch.branch-color-3 { border-color: rgba(6,182,212,0.3); background: rgba(6,182,212,0.05); }
+    .mindmap-branch.branch-color-4 { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.05); }
+    .mindmap-branch.branch-color-5 { border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.05); }
+    .mindmap-branch.branch-color-6 { border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.05); }
+    .mindmap-branch h5 { color: var(--b-color); }
+    .mindmap-branch ul li::before { color: var(--b-color); }
+    .branch-tag {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; padding: 2px 8px;
+      border-radius: var(--radius-full); margin: 2px;
+      background: color-mix(in srgb, var(--b-color) 15%, transparent);
+      color: var(--b-color);
+      border: 1px solid color-mix(in srgb, var(--b-color) 25%, transparent);
+    }
+
+    /* Mind map node connections — visual diagram */
+    .mm-diagram {
+      display: grid;
+      grid-template-areas: ". top ." "left center right" ". bottom .";
+      grid-template-columns: 1fr 200px 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .mm-node-center {
+      grid-area: center;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: var(--shadow-glow);
+      z-index: 1;
+    }
+    .mm-node {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-spring);
+    }
+    .mm-node:hover { border-color: var(--primary); background: rgba(99,102,241,0.08); transform: scale(1.05); }
+    .mm-node.top { grid-area: top; }
+    .mm-node.bottom { grid-area: bottom; }
+    .mm-node-left { grid-area: left; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
+    .mm-node-right { grid-area: right; display: flex; flex-direction: column; gap: 0.5rem; }
+    
+    @media (max-width: 600px) {
+      .mm-diagram { grid-template-areas: "top" "center" "left" "right" "bottom"; grid-template-columns: 1fr; }
+      .mm-node-left, .mm-node-right { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="paper1.html" class="nav-link">Paper I</a></li>
+      <li><a href="paper2.html" class="nav-link">Paper II</a></li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link active">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#08080f 0%,#130a20 50%,#080f0a 100%); min-height:35vh;">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge" style="color:#8b5cf6; background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3)">Visual Revision</div>
+    <h1>Sociology <span class="gradient-text">Mind Maps</span></h1>
+    <p>Visual concept maps for rapid revision before UPSC Mains. Select a topic to see its complete mind map.</p>
+  </div>
+</section>
+
+<div class="mindmap-page">
+  
+  <!-- Selector -->
+  <div class="mm-nav animate-on-scroll">
+    <button class="filter-btn active" onclick="showMap('marx', this)">⚒️ Marx</button>
+    <button class="filter-btn" onclick="showMap('durkheim', this)">📊 Durkheim</button>
+    <button class="filter-btn" onclick="showMap('weber', this)">🏛️ Weber</button>
+    <button class="filter-btn" onclick="showMap('stratification', this)">📏 Stratification</button>
+    <button class="filter-btn" onclick="showMap('caste', this)">🔷 Caste</button>
+    <button class="filter-btn" onclick="showMap('social-change', this)">🔄 Social Change</button>
+    <button class="filter-btn" onclick="showMap('research', this)">🔬 Research Methods</button>
+    <button class="filter-btn" onclick="showMap('indian', this)">🇮🇳 Indian Society</button>
+  </div>
+
+  <!-- ===== MARX MIND MAP ===== -->
+  <div class="mm-card active" id="mm-marx">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-project-diagram"></i> Karl Marx – Complete Mind Map</div>
+      
+      <div class="mm-diagram">
+        <div class="mm-node top">Historical Materialism<br/><small>Base → Superstructure</small></div>
+        <div class="mm-node-left">
+          <div class="mm-node">Class Struggle<br/><small>Bourgeois vs Prolétariat</small></div>
+          <div class="mm-node">Mode of Production<br/><small>Forces + Relations</small></div>
+          <div class="mm-node">Ideology<br/><small>False Consciousness</small></div>
+        </div>
+        <div class="mm-node-center">KARL<br/>MARX</div>
+        <div class="mm-node-right">
+          <div class="mm-node">Alienation<br/><small>4 Types</small></div>
+          <div class="mm-node">Surplus Value<br/><small>Source of Profit</small></div>
+          <div class="mm-node">Revolution<br/><small>Proletariat → Communism</small></div>
+        </div>
+        <div class="mm-node bottom">Dialectical Materialism<br/><small>Thesis → Antithesis → Synthesis</small></div>
+      </div>
+
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>📚 Historical Materialism</h5>
+          <ul>
+            <li>Economic base determines superstructure</li>
+            <li>Mode of Production = Forces + Relations</li>
+            <li>Historical stages: Primitive → Slave → Feudal → Capitalist → Communist</li>
+            <li>Dialectical: thesis + antithesis = synthesis</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Materialism</span>
+            <span class="branch-tag">Base-Superstructure</span>
+          </div>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>⚔️ Class & Class Conflict</h5>
+          <ul>
+            <li>Bourgeoisie: own means of production</li>
+            <li>Proletariat: sell labor power</li>
+            <li>Class in itself vs. Class for itself</li>
+            <li>Lumpenproletariat = unreliable</li>
+            <li>Class struggle = engine of history</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Class Conflict</span>
+            <span class="branch-tag">Exploitation</span>
+          </div>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>🔗 Alienation</h5>
+          <ul>
+            <li>From product: object belongs to capitalist</li>
+            <li>From act of production: coerced, not creative</li>
+            <li>From species-being: dehumanized</li>
+            <li>From other people: competition, not community</li>
+            <li>Root cause: private ownership</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Alienation</span>
+            <span class="branch-tag">Entfremdung</span>
+          </div>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>💰 Surplus Value & Capitalism</h5>
+          <ul>
+            <li>Profit = unpaid labor of workers</li>
+            <li>Commodity fetishism: objects given mystical power</li>
+            <li>Accumulation drives capitalism</li>
+            <li>Internal contradictions → eventual collapse</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Surplus Value</span>
+            <span class="branch-tag">Capitalism</span>
+          </div>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>🧠 Ideology & Superstructure</h5>
+          <ul>
+            <li>"Ideas of the ruling class are the ruling ideas"</li>
+            <li>Religion: opium of the masses</li>
+            <li>False consciousness prevents revolution</li>
+            <li>Gramsci extended: Hegemony = cultural dominance</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Ideology</span>
+            <span class="branch-tag">False Consciousness</span>
+          </div>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>📖 Key Works</h5>
+          <ul>
+            <li>Communist Manifesto (1848) with Engels</li>
+            <li>Das Kapital Vol. I (1867)</li>
+            <li>Economic & Philosophical Manuscripts (1844)</li>
+            <li>The German Ideology (1845)</li>
+          </ul>
+          <div style="margin-top:0.5rem">
+            <span class="branch-tag">Das Kapital</span>
+            <span class="branch-tag">Manifesto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DURKHEIM MIND MAP ===== -->
+  <div class="mm-card" id="mm-durkheim">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-project-diagram"></i> Émile Durkheim – Complete Mind Map</div>
+      <div class="mm-diagram">
+        <div class="mm-node top">Social Solidarity<br/><small>Mechanical vs Organic</small></div>
+        <div class="mm-node-left">
+          <div class="mm-node">Social Facts<br/><small>External, Constraining</small></div>
+          <div class="mm-node">Division of Labour<br/><small>DOL + Anomie</small></div>
+          <div class="mm-node">Positivism<br/><small>Treat as "Things"</small></div>
+        </div>
+        <div class="mm-node-center">ÉMILE<br/>DURKHEIM</div>
+        <div class="mm-node-right">
+          <div class="mm-node">Suicide Types<br/><small>4 Typology</small></div>
+          <div class="mm-node">Religion<br/><small>Sacred vs Profane</small></div>
+          <div class="mm-node">Collective Conscience</div>
+        </div>
+        <div class="mm-node bottom">Anomie<br/><small>Normlessness; Social Regulation</small></div>
+      </div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>📁 Social Facts</h5>
+          <ul>
+            <li>External to individual, constraining</li>
+            <li>Material: courts, bureaucracy, architecture</li>
+            <li>Non-material: collective conscience, norms</li>
+            <li>"Treat social facts as things"</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>🔗 Division of Labour</h5>
+          <ul>
+            <li>Mechanical solidarity: similarity, simple society</li>
+            <li>Organic solidarity: interdependence, complex society</li>
+            <li>Normal vs Forced DoL</li>
+            <li>Anomie = unregulated DoL</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>💀 Suicide (1897) – 4 Types</h5>
+          <ul>
+            <li>Egoistic: low integration (Protestants)</li>
+            <li>Altruistic: high integration (soldiers)</li>
+            <li>Anomic: low regulation (financial crash)</li>
+            <li>Fatalistic: high regulation (slaves)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>🕌 Religion</h5>
+          <ul>
+            <li>Sacred vs Profane division</li>
+            <li>God = Society itself</li>
+            <li>Totemism: Elementary form</li>
+            <li>Collective effervescence in rituals</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>🧠 Collective Conscience</h5>
+          <ul>
+            <li>Shared beliefs, values of a society</li>
+            <li>Strong in mechanical solidarity</li>
+            <li>Weakens in industrial society</li>
+            <li>Crime: offense against collective conscience</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>📖 Key Works</h5>
+          <ul>
+            <li>Division of Labour in Society (1893)</li>
+            <li>Rules of Sociological Method (1895)</li>
+            <li>Suicide (1897)</li>
+            <li>Elementary Forms of Religious Life (1912)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WEBER MIND MAP ===== -->
+  <div class="mm-card" id="mm-weber">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-project-diagram"></i> Max Weber – Complete Mind Map</div>
+      <div class="mm-diagram">
+        <div class="mm-node top">Social Action<br/><small>4 Types</small></div>
+        <div class="mm-node-left">
+          <div class="mm-node">Verstehen<br/><small>Interpretive Understanding</small></div>
+          <div class="mm-node">Ideal Types<br/><small>Analytical Tool</small></div>
+          <div class="mm-node">Bureaucracy</div>
+        </div>
+        <div class="mm-node-center">MAX<br/>WEBER</div>
+        <div class="mm-node-right">
+          <div class="mm-node">Authority Types<br/><small>Traditional/Charismatic/Legal</small></div>
+          <div class="mm-node">Protestant Ethic<br/><small>→ Capitalism</small></div>
+          <div class="mm-node">Rationalization</div>
+        </div>
+        <div class="mm-node bottom">Class, Status, Party<br/><small>Three Dimensions of Power</small></div>
+      </div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>🎯 Social Action (4 Types)</h5>
+          <ul>
+            <li>Traditional: habit, custom</li>
+            <li>Affective: emotions, feelings</li>
+            <li>Wertrational: value-rational, ethical</li>
+            <li>Zweckrational: means-ends rationality</li>
+            <li>Modernity → rise of Zweckrational</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>👑 Authority (3 Types)</h5>
+          <ul>
+            <li>Traditional: "this is how it's always done"</li>
+            <li>Charismatic: exceptional personal qualities</li>
+            <li>Legal-Rational: rules, law, expertise</li>
+            <li>Modern state = Legal-Rational type</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>🏛 Bureaucracy (Ideal Type)</h5>
+          <ul>
+            <li>Clear hierarchy of authority</li>
+            <li>Written rules and files</li>
+            <li>Impersonality, merit-based</li>
+            <li>Critique: "Iron cage" of rationalization</li>
+            <li>Merton: trained incapacity</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>✝️ Protestant Ethic → Capitalism</h5>
+          <ul>
+            <li>Calvinism: predestination + calling (Beruf)</li>
+            <li>Worldly asceticism: work hard, don't spend</li>
+            <li>Capital accumulates → reinvested</li>
+            <li>Ideas (culture) can drive economic change</li>
+            <li>Vs Marx: economic determinism refuted</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>📊 Class, Status, Party</h5>
+          <ul>
+            <li>Class = economic market position</li>
+            <li>Status = social honor, prestige, lifestyle</li>
+            <li>Party = organized political power</li>
+            <li>India: caste = primarily STATUS group</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>📖 Key Works</h5>
+          <ul>
+            <li>Protestant Ethic & Spirit of Capitalism (1905)</li>
+            <li>Economy and Society (1922)</li>
+            <li>The Methodology of Social Sciences</li>
+            <li>Politics as a Vocation (1919)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STRATIFICATION MIND MAP ===== -->
+  <div class="mm-card" id="mm-stratification">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-layer-group"></i> Social Stratification – Mind Map</div>
+      <div class="mindmap-center">SOCIAL STRATIFICATION</div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>📋 Defining Concepts</h5>
+          <ul>
+            <li>Equality vs Inequality</li>
+            <li>Hierarchy: ranked ordering</li>
+            <li>Exclusion: denied access</li>
+            <li>Poverty: absolute vs relative</li>
+            <li>Relative Deprivation (Runciman)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>🧮 Dimensions</h5>
+          <ul>
+            <li>Class (economic)</li>
+            <li>Status (cultural honor)</li>
+            <li>Gender (patriarchy)</li>
+            <li>Race/Ethnicity</li>
+            <li>Caste (ascribed status)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>⚙️ Functionalist Theory</h5>
+          <ul>
+            <li>Davis & Moore: universal, necessary</li>
+            <li>Rewards motivate talented to fill important roles</li>
+            <li>Tumin's critique: ignores privilege</li>
+            <li>Parsons: integration function</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>⚔️ Conflict Theory</h5>
+          <ul>
+            <li>Marx: class-based exploitation</li>
+            <li>Weber: class, status, party</li>
+            <li>Dahrendorf: authority, not property</li>
+            <li>C.W. Mills: power elite</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>📈 Social Mobility</h5>
+          <ul>
+            <li>Vertical: up or down</li>
+            <li>Horizontal: same level</li>
+            <li>Intergenerational vs Intragenerational</li>
+            <li>Open system (class) vs Closed (caste)</li>
+            <li>Agents: education, marriage, career</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>🇮🇳 Indian Context</h5>
+          <ul>
+            <li>Caste = ascribed, ritual stratification</li>
+            <li>Reservations for SC/ST/OBC</li>
+            <li>Caste + class convergence (Béteille)</li>
+            <li>Dominant caste (Srinivas)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CASTE MIND MAP ===== -->
+  <div class="mm-card" id="mm-caste">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-sitemap"></i> Caste System in India – Mind Map</div>
+      <div class="mindmap-center">CASTE SYSTEM IN INDIA</div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>🔍 Features (Ghurye's 6)</h5>
+          <ul>
+            <li>Segmental division</li>
+            <li>Hierarchy</li>
+            <li>Restrictions on commensality</li>
+            <li>Endogamy</li>
+            <li>Hereditary occupation</li>
+            <li>Ritual purity/pollution</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>📚 Perspectives</h5>
+          <ul>
+            <li>Ghurye: Brahminic civilization (Indological)</li>
+            <li>Dumont: Purity-impurity, holism</li>
+            <li>Srinivas: Dominant caste, field view</li>
+            <li>Béteille: Caste + class + power</li>
+            <li>Ambedkar: Division of labourers</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>🔄 Caste & Change</h5>
+          <ul>
+            <li>Sanskritization: upward mobility within caste</li>
+            <li>Westernization: colonial impact</li>
+            <li>Reservations: constitutional correction</li>
+            <li>Dominant caste in democracy</li>
+            <li>Caste → class in modern India</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>✊ Dalit Movement</h5>
+          <ul>
+            <li>Ambedkar: Annihilation of Caste</li>
+            <li>Mahad Satyagraha (1927)</li>
+            <li>Conversion to Buddhism (1956)</li>
+            <li>Dalit Panthers (1972)</li>
+            <li>BSP Electoral Politics</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>⚖️ Constitutional Measures</h5>
+          <ul>
+            <li>Article 17: Abolish untouchability</li>
+            <li>Article 15(4): SC/ST reservation</li>
+            <li>Mandal Commission: OBC reservation (27%)</li>
+            <li>Atrocities Act (1989)</li>
+            <li>PCR Act (1955)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>💡 Contemporary Caste</h5>
+          <ul>
+            <li>Caste-based violence continues</li>
+            <li>Digital Dalit: online caste discrimination</li>
+            <li>Caste census debate</li>
+            <li>Jat, Patel agitations (OBC demand)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SOCIAL CHANGE MIND MAP ===== -->
+  <div class="mm-card" id="mm-social-change">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-arrows-rotate"></i> Social Change – Mind Map</div>
+      <div class="mindmap-center">SOCIAL CHANGE</div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>🧬 Evolutionary Theory</h5>
+          <ul>
+            <li>Spencer: Social Darwinism — survival of fittest</li>
+            <li>Comte: Theological → Metaphysical → Positive</li>
+            <li>Morgan: Savagery → Barbarism → Civilization</li>
+            <li>Critique: Ethnocentrism, linear bias</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>⚔️ Conflict Theory</h5>
+          <ul>
+            <li>Marx: Class conflict drives history</li>
+            <li>Dialectal: thesis-antithesis-synthesis</li>
+            <li>Revolution = locomotive of history</li>
+            <li>Dahrendorf: authority conflict, not just class</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>⚙️ Functionalist Theory</h5>
+          <ul>
+            <li>Parsons: change is slow, adaptive, orderly</li>
+            <li>AGIL → differentiation → integration</li>
+            <li>Conservatism — can't explain rapid change</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>🇮🇳 Change in India (Srinivas)</h5>
+          <ul>
+            <li>Sanskritization: upward ritual mobility</li>
+            <li>Westernization: colonial modernization</li>
+            <li>Secularization: constitutional values</li>
+            <li>Dominant caste in democracy</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>🌐 Globalization</h5>
+          <ul>
+            <li>McDonaldization (Ritzer)</li>
+            <li>Glocalization (Robertson)</li>
+            <li>Dependency Theory (Frank)</li>
+            <li>World Systems (Wallerstein: core-periphery)</li>
+            <li>Appadurai's scapes theory</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>🎓 Agents of Change</h5>
+          <ul>
+            <li>Education: social mobility, nationbuilding</li>
+            <li>Technology: communication, work patterns</li>
+            <li>Social movements: reform from below</li>
+            <li>Law: constitutional social change</li>
+            <li>Science: rationalization, secularization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESEARCH METHODS MIND MAP ===== -->
+  <div class="mm-card" id="mm-research">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-microscope"></i> Research Methods in Sociology – Mind Map</div>
+      <div class="mindmap-center">SOCIOLOGICAL RESEARCH METHODS</div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>📊 Quantitative Methods</h5>
+          <ul>
+            <li>Survey, questionnaire</li>
+            <li>Statistics, Census</li>
+            <li>Hypothesis testing</li>
+            <li>Variables: independent, dependent</li>
+            <li>Positivist tradition (Durkheim, Comte)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>📝 Qualitative Methods</h5>
+          <ul>
+            <li>Participant observation</li>
+            <li>Depth interviews</li>
+            <li>Focus group discussion</li>
+            <li>Life history, case study</li>
+            <li>Interpretivist tradition (Weber)</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>🎯 Sampling</h5>
+          <ul>
+            <li>Random: equal probability</li>
+            <li>Stratified: proportional sub-groups</li>
+            <li>Cluster: groups, not individuals</li>
+            <li>Snowball: hidden populations</li>
+            <li>Purposive: researcher selects</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>✅ Reliability vs Validity</h5>
+          <ul>
+            <li>Reliability: consistent if repeated</li>
+            <li>Validity: measures what it claims</li>
+            <li>Internal vs External validity</li>
+            <li>Triangulation: use multiple methods</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>🏛️ Frameworks</h5>
+          <ul>
+            <li>Positivism: facts, laws, verification</li>
+            <li>Interpretivism: meanings, verstehen</li>
+            <li>Phenomenology: lived experience</li>
+            <li>Critical Theory: power & ideology</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>🇮🇳 Indian Fieldwork Examples</h5>
+          <ul>
+            <li>MN Srinivas: Rampura (participant obs.)</li>
+            <li>Malinowski: Trobriand Islands</li>
+            <li>Oscar Lewis: Rampur village</li>
+            <li>Béteille: Sripuram (field-based)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INDIAN SOCIETY MIND MAP ===== -->
+  <div class="mm-card" id="mm-indian">
+    <div class="mindmap-section animate-on-scroll">
+      <div class="mindmap-title"><i class="fa fa-map"></i> Indian Society – Comprehensive Mind Map</div>
+      <div class="mindmap-center">INDIAN SOCIETY<br/>Paper II</div>
+      <div class="mindmap-branches">
+        <div class="mindmap-branch branch-color-1">
+          <h5>🔭 Perspectives</h5>
+          <ul>
+            <li>Indological (Ghurye): textual, Brahminic</li>
+            <li>Structural-Functional (Srinivas): fieldwork</li>
+            <li>Marxist (AR Desai): class + colonialism</li>
+            <li>Subaltern studies: Ranajit Guha</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-2">
+          <h5>🏠 Social Structure</h5>
+          <ul>
+            <li>Caste: ritual, economic, political</li>
+            <li>Class: agrarian, industrial, middle</li>
+            <li>Tribe: 8.6% population, 700+ groups</li>
+            <li>Family: nuclear vs joint, patrilineal</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-3">
+          <h5>🌾 Agrarian Structure</h5>
+          <ul>
+            <li>Zamindari, Ryotwari, Mahalwari (colonial)</li>
+            <li>Land reforms post-1947</li>
+            <li>Green Revolution: gains + inequalities</li>
+            <li>Jajmani system and its decline</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-4">
+          <h5>🏭 Industrialization</h5>
+          <ul>
+            <li>Colonial deindustrialization</li>
+            <li>Nehruvian PSU model</li>
+            <li>1991 liberalization: market economy</li>
+            <li>Informal sector: 90% workforce</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-5">
+          <h5>✊ Social Movements</h5>
+          <ul>
+            <li>Peasant: Tebhaga, Naxalbari</li>
+            <li>Tribal: NBA, Forest Rights</li>
+            <li>Women: Chipko, #MeToo</li>
+            <li>Dalit: Mahad, Dalit Panthers</li>
+            <li>Environmental: Chipko, Appiko</li>
+          </ul>
+        </div>
+        <div class="mindmap-branch branch-color-6">
+          <h5>📊 Demographics</h5>
+          <ul>
+            <li>1.44 billion (2024)</li>
+            <li>TFR: ~2.0 (declining)</li>
+            <li>Sex ratio: 943/1000</li>
+            <li>Demographic dividend window</li>
+            <li>Urbanization: 31% → 50% by 2050</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Mind Maps</h5>
+        <ul>
+          <li><a href="#" onclick="showMap('marx', null)">Marx</a></li>
+          <li><a href="#" onclick="showMap('durkheim', null)">Durkheim</a></li>
+          <li><a href="#" onclick="showMap('weber', null)">Weber</a></li>
+          <li><a href="#" onclick="showMap('caste', null)">Caste</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="paper1.html">Paper I</a></li>
+          <li><a href="paper2.html">Paper II</a></li>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 SocioPedia.</p></div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+<script>
+const mapIds = { marx:'mm-marx', durkheim:'mm-durkheim', weber:'mm-weber', stratification:'mm-stratification', caste:'mm-caste', 'social-change':'mm-social-change', research:'mm-research', indian:'mm-indian' };
+function showMap(key, btn) {
+  document.querySelectorAll('.mm-card').forEach(c => c.classList.remove('active'));
+  document.getElementById(mapIds[key]).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.mm-nav .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.scrollTo({ top: document.querySelector('.mm-nav').offsetTop - 80, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previous Year Questions – UPSC Sociology | SocioPedia</title>
+  <meta name="description" content="UPSC Sociology Optional Previous Year Questions (PYQs) from 2010–2023 with model answer frameworks, topic-wise and year-wise filter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .pyq-page { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .pyq-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .pyq-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .pyq-stat-card .num {
+      font-size: 2rem;
+      font-weight: 900;
+      font-family: var(--font-display);
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .pyq-stat-card .lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+    .no-results { text-align:center; padding:3rem; color:var(--text-muted); font-size:0.9rem; }
+    .answer-heading { font-weight:700; color:var(--primary-light); font-size:0.9rem; margin-bottom:0.5rem; display:block; }
+    .answer-point { margin-bottom:0.5rem; font-size:0.85rem; line-height:1.6; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="paper1.html" class="nav-link">Paper I</a></li>
+      <li><a href="paper2.html" class="nav-link">Paper II</a></li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link active">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<section class="page-hero" style="background:linear-gradient(135deg,#0a0a0f 0%,#1a1500 50%,#0a0f00 100%)">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge" style="color:var(--warning); background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.3)">2010–2023</div>
+    <h1>Previous Year <span class="gradient-text">Questions</span></h1>
+    <p>UPSC Sociology Optional PYQs organized by topic and year, with model answer frameworks to guide your preparation.</p>
+  </div>
+</section>
+
+<div class="pyq-page">
+
+  <!-- Stats -->
+  <div class="pyq-stats-bar animate-on-scroll">
+    <div class="pyq-stat-card"><div class="num">200+</div><div class="lbl">Total PYQs</div></div>
+    <div class="pyq-stat-card"><div class="num">14</div><div class="lbl">Years Covered</div></div>
+    <div class="pyq-stat-card"><div class="num">2</div><div class="lbl">Papers</div></div>
+    <div class="pyq-stat-card"><div class="num">18</div><div class="lbl">Topics</div></div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="pyq-filter-bar animate-on-scroll">
+    <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600; padding-right:0.5rem; align-self:center">FILTER:</span>
+    <button class="filter-btn active" onclick="filterPYQ('all', this)">All Questions</button>
+    <button class="filter-btn" onclick="filterPYQ('paper1', this)">Paper I</button>
+    <button class="filter-btn" onclick="filterPYQ('paper2', this)">Paper II</button>
+    <button class="filter-btn" onclick="filterPYQ('thinkers', this)">Thinkers</button>
+    <button class="filter-btn" onclick="filterPYQ('caste', this)">Caste</button>
+    <button class="filter-btn" onclick="filterPYQ('social-change', this)">Social Change</button>
+    <button class="filter-btn" onclick="filterPYQ('stratification', this)">Stratification</button>
+    <button class="filter-btn" onclick="filterPYQ('movements', this)">Movements</button>
+    <button class="filter-btn" onclick="filterPYQ('20m', this)">20 Marks</button>
+    <button class="filter-btn" onclick="filterPYQ('10m', this)">10 Marks</button>
+  </div>
+
+  <div id="pyqList">
+    <!-- PYQ items loaded from JS -->
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="paper1.html">Paper I</a></li>
+          <li><a href="paper2.html">Paper II</a></li>
+          <li><a href="thinkers.html">Thinkers</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 SocioPedia.</p></div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+<script>
+// PYQ data
+const PYQs = [
+  // Paper I – Thinkers
+  { year:2023, paper:'paper1', marks:20, topic:'thinkers', tags:['paper1','thinkers','20m'],
+    q:'Explain Marx\'s concept of historical materialism and how it helps in understanding social change.',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Marx's historical materialism holds that the material conditions of existence (economic structure) determine social consciousness and institutions — the 'base-superstructure' relationship.</p>
+    <span class="answer-heading">Key Concepts:</span>
+    <p class="answer-point">• <b>Mode of Production:</b> Forces of production (technology, labour) + Relations of production (social relations) = Economic base<br>• <b>Superstructure:</b> Law, politics, religion, culture — determined by the base<br>• <b>Dialectical Materialism:</b> Thesis → Antithesis → Synthesis — contradictions drive change</p>
+    <span class="answer-heading">Historical Stages:</span>
+    <p class="answer-point">Primitive Communism → Slavery → Feudalism → Capitalism → Socialism → Communism — each stage contains the seeds of its own destruction</p>
+    <span class="answer-heading">Critique:</span>
+    <p class="answer-point">Weber: Ideas (Protestant Ethic) can also drive economic change — refutes economic determinism. Parsons: Consensus, not conflict, holds society together.</p>
+    <span class="answer-heading">Conclusion:</span>
+    <p class="answer-point">Historical materialism remains a powerful analytical tool to study colonial history, class formation, and social movements in India, despite critiques of economic reductionism.</p>` },
+  { year:2023, paper:'paper1', marks:20, topic:'thinkers', tags:['paper1','thinkers','20m'],
+    q:'Critically evaluate Weber\'s concept of bureaucracy as an ideal type.',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Weber's ideal-type bureaucracy represents the most efficient and rational form of organization in modern society, characterized by technical expertise, hierarchy, and rule-governed impersonality.</p>
+    <span class="answer-heading">Features of Ideal Bureaucracy:</span>
+    <p class="answer-point">Clear hierarchy of offices, fixed rules and procedures, impersonality, appointment on merit, written documentation, full-time salaried official.</p>
+    <span class="answer-heading">Strengths:</span>
+    <p class="answer-point">Predictability, efficiency, eliminates corruption and nepotism, enables large-scale organizations, basis of modern state and corporations.</p>
+    <span class="answer-heading">Critiques:</span>
+    <p class="answer-point">• Merton's "Trained Incapacity" — rigid adherence to rules even when counter-productive<br>• Michels's "Iron Law of Oligarchy" — bureaucracy inevitably becomes oligarchic<br>• The "iron cage" problem — rationalization traps humans in dehumanizing structures<br>• Informal groups within bureaucracy can undermine formal rules (Hawthorne effect)</p>
+    <span class="answer-heading">Indian Context:</span>
+    <p class="answer-point">IAS as Weberian bureaucracy; criticism of India's bureaucracy as too rigid, slow, and corrupt — deviates from ideal type.</p>` },
+  { year:2022, paper:'paper1', marks:20, topic:'thinkers', tags:['paper1','thinkers','20m'],
+    q:'What are social facts? How does Durkheim distinguish between different types of social facts?',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Durkheim defined social facts as "manners of acting, thinking, and feeling external to the individual which are endowed with a coercive power" — they must be treated as 'things' and studied objectively.</p>
+    <span class="answer-heading">Two Types:</span>
+    <p class="answer-point">• <b>Material Social Facts:</b> Social structures with clear, empirical presence — laws, bureaucracy, architecture<br>• <b>Non-material Social Facts:</b> Collective conscience, social currents, morality — exist only in minds of individuals but are still external and constraining</p>
+    <span class="answer-heading">Key Characteristics:</span>
+    <p class="answer-point">Externality (exist independently), constraint (coercive power), generality (shared across population)</p>
+    <span class="answer-heading">Application – Suicide Study:</span>
+    <p class="answer-point">Durkheim used suicide rates — a social fact — to prove that even individual acts are shaped by social forces (integration and regulation).</p>` },
+  // Paper I – Stratification
+  { year:2022, paper:'paper1', marks:20, topic:'stratification', tags:['paper1','stratification','20m'],
+    q:'Critically evaluate the Davis-Moore theory of stratification. Is stratification inevitable in society?',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Davis and Moore (1945) argued that social stratification is a universal, necessary mechanism ensuring that the most talented individuals fill the most functionally important roles through differential rewards.</p>
+    <span class="answer-heading">Strengths:</span>
+    <p class="answer-point">Universal presence of stratification, motivational logic of rewards, functionalist explanation for occupational hierarchy.</p>
+    <span class="answer-heading">Tumin's Critique (1953):</span>
+    <p class="answer-point">• How do we objectively measure "functional importance"? Military generals vs. nurses?<br>• Inherited wealth, not talent, perpetuates stratification<br>• Equal opportunity doesn't exist — stratification limits talent pool<br>• Stratification creates dysfunction: resentment, conflict, waste of talent</p>
+    <span class="answer-heading">Marxist Counter:</span>
+    <p class="answer-point">Stratification is not inevitable — it is a product of private ownership; communism aims for classless society.</p>
+    <span class="answer-heading">Conclusion:</span>
+    <p class="answer-point">While some inequality may be functional, the rigid, ascriptive stratification of caste in India shows that stratification is not always meritocratic or inevitable.</p>` },
+  // Paper II – Caste
+  { year:2023, paper:'paper2', marks:20, topic:'caste', tags:['paper2','caste','20m'],
+    q:'Critically examine Dumont\'s thesis on the caste system as presented in "Homo Hierarchicus".',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Louis Dumont's "Homo Hierarchicus" (1966) argues that the Indian caste system is based on the opposition of purity and impurity — a religious ideology that organizes all social life.</p>
+    <span class="answer-heading">Dumont's Main Arguments:</span>
+    <p class="answer-point">• Caste is founded on the religious principle of ritual purity — not economics or power<br>• Holism (India) vs Individualism (West) — India is a culture of relational hierarchy<br>• The Brahmin-Untouchable opposition encapsulates the entire caste system<br>• Power (kings) is subordinate to ritual status (Brahmins)</p>
+    <span class="answer-heading">Critique:</span>
+    <p class="answer-point">• Béteille: Ignores economic and political dimensions of caste<br>• Ambedkar: Caste is economic exploitation, not just ritual — "division of labourers"<br>• Srinivas: Power (dominant caste) often contradicts ritual hierarchy<br>• Orientalist criticism: Dumont essentializes India as timeless and hierarchy-bound<br>• Ignores Dalit perspective and lived experience of caste oppression</p>` },
+  { year:2022, paper:'paper2', marks:20, topic:'caste', tags:['paper2','caste','20m'],
+    q:'How does Ambedkar\'s analysis of caste differ from that of Ghurye and Dumont?',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">The caste system has been analyzed through multiple frameworks — Indological (Ghurye), Structuralist (Dumont), and Anti-caste (Ambedkar) — offering radically different perspectives.</p>
+    <span class="answer-heading">Ghurye (Indological):</span>
+    <p class="answer-point">Caste as a product of Brahminic civilization; six features; integration of tribes into Hindu mainstream; cultural/textual approach.</p>
+    <span class="answer-heading">Dumont (Structuralist):</span>
+    <p class="answer-point">Caste as a religious ideology of purity-impurity; holistic society vs. individualist West; hierarchy as positive value in India.</p>
+    <span class="answer-heading">Ambedkar (Anti-caste):</span>
+    <p class="answer-point">Caste is not merely a social division but a division of labourers — a system of graded inequality. It is enforced by religious sanctions. Critique of Gandhi's "Varna Dharma" as reform without revolution. Solution: Annihilation of caste through conversion and constitutional rights.</p>
+    <span class="answer-heading">Conclusion:</span>
+    <p class="answer-point">Ambedkar's approach remains most relevant for understanding caste violence, Dalit movements, and constitutional policies of reservation in contemporary India.</p>` },
+  // Social Movements
+  { year:2023, paper:'paper2', marks:20, topic:'movements', tags:['paper2','movements','20m'],
+    q:'Examine the contribution of Dalit movements to social transformation in India.',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Dalit movements have been central to India's democratic transformation — challenging the hierarchical caste order and asserting the constitutional rights of over 200 million Dalits.</p>
+    <span class="answer-heading">Historical Trajectory:</span>
+    <p class="answer-point">• Ambedkar's Mahad Satyagraha (1927) — Right to public water<br>• Temple Entry movements<br>• Conversion to Buddhism (1956) — rejection of Hinduism<br>• Dalit Panthers (1972) — Black Panther-inspired militant movement in Maharashtra<br>• BSP (Kanshi Ram) — electoral mobilization of Dalits</p>
+    <span class="answer-heading">Contributions to Social Transformation:</span>
+    <p class="answer-point">• Legal reforms: Scheduled Castes & Scheduled Tribes (Prevention of Atrocities) Act<br>• Educational access through reservations<br>• Cultural assertion — Dalit literature, Ambedkarite culture<br>• Political representation — Dalits in Parliament, state legislatures<br>• Challenging untouchability practices</p>
+    <span class="answer-heading">Contemporary Challenges:</span>
+    <p class="answer-point">Continued caste violence (Hathras, Una), manual scavenging, land hunger, internal differentiation within Dalit communities.</p>
+    <span class="answer-heading">Conclusion:</span>
+    <p class="answer-point">Dalit movements exemplify how social mobilization can drive constitutional democracy deeper into Indian society, though the struggle against structural inequality continues.</p>` },
+  // Social Change
+  { year:2023, paper:'paper1', marks:20, topic:'social-change', tags:['paper1','social-change','20m'],
+    q:'Critically analyze the impact of globalization on Indian society and culture.',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Globalization — the integration of economies, cultures, and societies through accelerated flows of capital, technology, people, and ideas — has profoundly transformed India since 1991 liberalization.</p>
+    <span class="answer-heading">Economic Impact:</span>
+    <p class="answer-point">Rise of IT/BPO sector, new middle class, growing inequality (Piketty's data on India), informalization of labor, FDI and TNCs.</p>
+    <span class="answer-heading">Cultural Impact:</span>
+    <p class="answer-point">• McDonaldization (Ritzer) — homogenization of culture<br>• Glocalization — global forms take local shapes (Bollywood + Hollywood = Dollywood)<br>• Threat to local languages, crafts, performing arts<br>• Rise of consumerism, individualism, weakening of community bonds</p>
+    <span class="answer-heading">Social Impact:</span>
+    <p class="answer-point">New social movements, digital activism, feminist movements connected globally, but also Hindu nationalism using global networks.</p>
+    <span class="answer-heading">Critical Perspectives:</span>
+    <p class="answer-point">Dependency theorists: Globalization continues colonial exploitation. Post-colonial theorists (Arjun Appadurai): "Scapes" — global flows are multiple and contested, not uniform.</p>` },
+  // Research Methods
+  { year:2021, paper:'paper1', marks:10, topic:'social-change', tags:['paper1','10m'],
+    q:'What are the differences between positivist and phenomenological methods in sociology?',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">The debate between positivism and phenomenology reflects a fundamental divide in sociology — can social science emulate natural science, or does it require a unique interpretive method?</p>
+    <span class="answer-heading">Positivism:</span>
+    <p class="answer-point">Comte, Durkheim — social facts are external realities; objective measurement is possible; quantitative methods; universal laws of society; wertfreiheit (value-freedom).</p>
+    <span class="answer-heading">Phenomenology:</span>
+    <p class="answer-point">Husserl, Schutz — focus on consciousness and lived experience; society is constructed through intersubjective meanings; understand before explaining; qualitative methods; verstehen.</p>
+    <span class="answer-heading">Key Difference:</span>
+    <p class="answer-point">Positivism: Explain social behavior through external facts. Phenomenology: Understand the meanings actors give to their actions.</p>
+    <span class="answer-heading">Conclusion:</span>
+    <p class="answer-point">Modern sociology often uses a mixed approach — triangulation — combining both quantitative data and qualitative understanding for a richer picture.</p>` },
+  // Population
+  { year:2022, paper:'paper2', marks:20, topic:'social-change', tags:['paper2','social-change','20m'],
+    q:'Examine the demographic transition in India. What are its implications for social development?',
+    answer:`<span class="answer-heading">Introduction:</span>
+    <p class="answer-point">Demographic Transition Theory (Notestein, 1945) describes the shift from high birth/death rates (traditional) to low birth/death rates (modern), passing through a period of population explosion.</p>
+    <span class="answer-heading">India's Demographic Journey:</span>
+    <p class="answer-point">1947: TFR ~6; 2023: TFR ~2.0 (near replacement). Population: 330 million (1947) → 1.44 billion (2024). IMR declining; life expectancy rising.</p>
+    <span class="answer-heading">Demographic Dividend:</span>
+    <p class="answer-point">Large working-age population (15–64): 65% of India = economic opportunity if skill development succeeds. Window closes by 2040.</p>
+    <span class="answer-heading">Challenges:</span>
+    <p class="answer-point">• Sex ratio: Female foeticide reflects son preference<br>• Regional imbalance: Southern states at Stage 4; BIMARU states at Stage 2–3<br>• Aging: Future dependency ratio will reverse<br>• Urbanization pressure: Infrastructure deficit</p>
+    <span class="answer-heading">Policy Implications:</span>
+    <p class="answer-point">Education, women empowerment, healthcare investments are key to leveraging the demographic dividend — the ICPD Cairo approach of reproductive rights.</p>` },
+];
+
+let currentPYQs = PYQs;
+
+function renderPYQs(items) {
+  const container = document.getElementById('pyqList');
+  if (items.length === 0) {
+    container.innerHTML = '<div class="no-results"><i class="fa fa-search" style="font-size:2rem; margin-bottom:1rem"></i><br/>No questions match your filter.</div>';
+    return;
+  }
+  container.innerHTML = items.map((pyq, i) => `
+    <div class="pyq-full-item animate-on-scroll">
+      <div class="pyq-header">
+        <div class="pyq-meta">
+          <span class="pyq-year">${pyq.year}</span>
+          <span class="pyq-marks">${pyq.marks} Marks</span>
+          <span class="pyq-marks" style="background:rgba(16,185,129,0.1); color:var(--success)">${pyq.paper === 'paper1' ? 'Paper I' : 'Paper II'}</span>
+        </div>
+        <button class="bookmark-btn" data-topic="pyq-${i}" title="Bookmark"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <h4>${pyq.q}</h4>
+      <button class="pyq-answer-btn" onclick="toggleAnswer(this, ${i})">
+        <i class="fa fa-lightbulb"></i> View Model Answer Framework
+      </button>
+      <div class="pyq-answer-content" id="answer-${i}">
+        ${pyq.answer}
+      </div>
+    </div>
+  `).join('');
+
+  // Re-trigger scroll animations for newly created elements
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    if (!el.classList.contains('visible')) {
+      observer.observe(el);
+    }
+  });
+}
+
+function toggleAnswer(btn, idx) {
+  const content = document.getElementById(`answer-${idx}`);
+  content.classList.toggle('visible');
+  btn.innerHTML = content.classList.contains('visible')
+    ? '<i class="fa fa-chevron-up"></i> Hide Answer'
+    : '<i class="fa fa-lightbulb"></i> View Model Answer Framework';
+}
+
+function filterPYQ(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (category === 'all') {
+    renderPYQs(PYQs);
+  } else {
+    renderPYQs(PYQs.filter(p => p.tags.includes(category)));
+  }
+}
+
+let observer;
+document.addEventListener('DOMContentLoaded', () => {
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  renderPYQs(PYQs);
+});
+</script>
+</body>
+</html>

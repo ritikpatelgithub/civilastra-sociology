@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper I – Fundamentals of Sociology | SocioPedia UPSC</title>
+  <meta name="description" content="Complete coverage of UPSC Sociology Paper I – Fundamentals of Sociology. Covers sociology as a discipline, science, research methods, stratification, kinship, social change and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="paper1.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div class="read-progress"><div class="read-progress-bar" id="readProgressBar"></div></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚗️</span>
+      <span class="logo-text">SocioPedia</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="paper1.html" class="nav-link active">Paper I <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#sociology-discipline">The Discipline</a>
+          <a href="#sociology-science">Sociology as Science</a>
+          <a href="#research-methods">Research Methods</a>
+          <a href="thinkers.html">Sociological Thinkers</a>
+          <a href="#stratification">Stratification</a>
+          <a href="#works-economic">Works & Economic Life</a>
+          <a href="#politics-society">Politics & Society</a>
+          <a href="#religion-society">Religion & Society</a>
+          <a href="#kinship">Kinship Systems</a>
+          <a href="#social-change">Social Change</a>
+        </div>
+      </li>
+      <li><a href="paper2.html" class="nav-link">Paper II</a></li>
+      <li><a href="thinkers.html" class="nav-link">Thinkers</a></li>
+      <li><a href="pyq.html" class="nav-link">PYQs</a></li>
+      <li><a href="quiz.html" class="nav-link">Quiz</a></li>
+      <li><a href="mindmap.html" class="nav-link">Mind Maps</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fa fa-moon" id="themeIcon"></i></button>
+      <button class="search-btn" id="searchBtn"><i class="fa fa-search"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search topics, thinkers, concepts..." autocomplete="off" />
+      <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-tags">
+      <span class="tag" onclick="searchFor('Karl Marx')">Karl Marx</span>
+      <span class="tag" onclick="searchFor('Positivism')">Positivism</span>
+      <span class="tag" onclick="searchFor('Stratification')">Stratification</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero paper1-hero">
+  <div class="page-hero-content animate-fade-up">
+    <div class="page-hero-badge">Paper I · 250 Marks</div>
+    <h1>Fundamentals of <span class="gradient-text">Sociology</span></h1>
+    <p>The theoretical backbone of UPSC Sociology — from origins of the discipline to complex theories of social change, stratification, and scientific methodology.</p>
+  </div>
+</section>
+
+<!-- PAGE LAYOUT -->
+<div class="page-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Paper I Topics</div>
+      <a href="#sociology-discipline" class="sidebar-link active" data-section="sociology-discipline">
+        <i class="fa fa-book"></i> The Discipline
+      </a>
+      <a href="#sociology-science" class="sidebar-link" data-section="sociology-science">
+        <i class="fa fa-flask"></i> Sociology as Science
+      </a>
+      <a href="#research-methods" class="sidebar-link" data-section="research-methods">
+        <i class="fa fa-microscope"></i> Research Methods
+      </a>
+      <a href="#stratification" class="sidebar-link" data-section="stratification">
+        <i class="fa fa-layer-group"></i> Stratification
+      </a>
+      <a href="#works-economic" class="sidebar-link" data-section="works-economic">
+        <i class="fa fa-briefcase"></i> Works & Economy
+      </a>
+      <a href="#politics-society" class="sidebar-link" data-section="politics-society">
+        <i class="fa fa-landmark"></i> Politics & Society
+      </a>
+      <a href="#religion-society" class="sidebar-link" data-section="religion-society">
+        <i class="fa fa-om"></i> Religion & Society
+      </a>
+      <a href="#kinship" class="sidebar-link" data-section="kinship">
+        <i class="fa fa-people-group"></i> Kinship Systems
+      </a>
+      <a href="#social-change" class="sidebar-link" data-section="social-change">
+        <i class="fa fa-arrows-rotate"></i> Social Change
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Links</div>
+      <a href="thinkers.html" class="sidebar-link">
+        <i class="fa fa-users"></i> Thinkers
+      </a>
+      <a href="pyq.html" class="sidebar-link">
+        <i class="fa fa-history"></i> PYQs
+      </a>
+      <a href="quiz.html" class="sidebar-link">
+        <i class="fa fa-question-circle"></i> Quiz
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ===== UNIT 1: SOCIOLOGY – THE DISCIPLINE ===== -->
+    <section class="content-section section-anchor" id="sociology-discipline">
+      <div class="content-section-title">
+        📘 Sociology – The Discipline
+        <button class="bookmark-btn" data-topic="sociology-discipline" title="Bookmark this section"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Understanding what Sociology is, how it emerged, its scope, and how it differs from common sense and other social sciences.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Modernity and the Emergence of Sociology</h3>
+        <p class="body-text">
+          Sociology emerged in the 19th century as a response to the massive transformations brought about by the <strong>French Revolution (1789)</strong> and the <strong>Industrial Revolution</strong>. Traditional social orders based on feudalism, religion, and agrarian economy were disrupted, creating new social problems — urbanization, class conflict, poverty, and alienation.
+        </p>
+        <p class="body-text">
+          <strong>Auguste Comte</strong> (1798–1857) coined the term "Sociology" from Latin <em>socius</em> (companion) and Greek <em>logos</em> (study). He envisioned sociology as the "Queen of Sciences" — a positive science of society.
+        </p>
+
+        <!-- Flowchart: Emergence -->
+        <div class="flowchart animate-on-scroll">
+          <div class="flowchart-title"><i class="fa fa-sitemap"></i> Factors Leading to Emergence of Sociology</div>
+          <div class="flow-steps">
+            <div class="flow-step">French Revolution<br/><small>1789</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step warning">Industrial Revolution<br/><small>1760s onwards</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Urbanization &<br/>Social Disruption</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step success">Need for Scientific<br/>Study of Society</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step" style="background:rgba(99,102,241,0.2)">Birth of<br/>Sociology</div>
+          </div>
+        </div>
+
+        <div class="key-points-box animate-on-scroll">
+          <h4><i class="fa fa-key"></i> Key Points – Meaning & Nature</h4>
+          <ul class="key-points-list">
+            <li>Sociology studies <strong>social life, social change, and the social causes and consequences of human behaviour</strong></li>
+            <li>It uses <strong>scientific methods</strong> to study human societies</li>
+            <li>It is a <strong>general science</strong> — studies society as a whole (unlike economics or political science)</li>
+            <li>It is <strong>value-free</strong> (ideally) — aims for objective, unbiased study (Weber's concept of Wertfreiheit)</li>
+            <li>Modern Sociology has moved from macrosociology (social structures) to microsociology (individual interaction)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Scope of Sociology</h3>
+        <p class="body-text">There are two main views on scope — the <strong>Formalistic/Specialistic school</strong> and the <strong>Synthetic school</strong>.</p>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-compress-arrows-alt"></i> Formalistic School</h4>
+            <ul>
+              <li><strong>George Simmel</strong> – Sociology should study only the social forms (patterns of interaction)</li>
+              <li><strong>Max Weber</strong> – Focus on social action only</li>
+              <li><strong>Vierkandt</strong> – Study of elementary mental processes</li>
+              <li>Makes sociology a pure, distinct science</li>
+              <li><em>Criticism:</em> Too narrow; social forms can't be separated from content</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-expand-arrows-alt"></i> Synthetic School</h4>
+            <ul>
+              <li><strong>Durkheim, Hobhouse, Sorokin</strong> – Sociology is a synthesis of social sciences</li>
+              <li>Studies society as a whole — covers all aspects</li>
+              <li>Sociology is the <em>general science</em> of society</li>
+              <li>Other social sciences are its branches</li>
+              <li><em>Criticism:</em> Too broad; makes it an encyclopaedia</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Sociology vs. Common Sense</h3>
+        <div class="comparison-table-wrapper animate-on-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Common Sense</th>
+                <th>Sociology</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Basis</td><td>Everyday experience, intuition</td><td>Systematic, empirical research</td></tr>
+              <tr><td>Method</td><td>No fixed method</td><td>Scientific research methods</td></tr>
+              <tr><td>Verification</td><td>Cannot be verified objectively</td><td>Verifiable and replicable</td></tr>
+              <tr><td>Objectivity</td><td>Biased, subjective</td><td>Strives for objectivity</td></tr>
+              <tr><td>Scope</td><td>Local, limited</td><td>Universal, comparative</td></tr>
+              <tr><td>Example</td><td>"Rich people are happier"</td><td>Research shows income beyond $75K doesn't increase happiness linearly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Sociology vs. Other Social Sciences</h3>
+        <div class="comparison-table-wrapper animate-on-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Science</th><th>Focus</th><th>Relation with Sociology</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>History</td><td>Past events</td><td>Sociology uses historical data; History needs social context</td></tr>
+              <tr><td>Economics</td><td>Production, distribution, exchange</td><td>Both study society's economic aspects; Sociology is broader</td></tr>
+              <tr><td>Political Science</td><td>State, power, governance</td><td>Political sociology studies power in social context</td></tr>
+              <tr><td>Psychology</td><td>Individual mind & behaviour</td><td>Social Psychology bridges both</td></tr>
+              <tr><td>Anthropology</td><td>Pre-literate/primitive societies</td><td>Modern: both overlap significantly</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> UPSC Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta">
+              <span class="pyq-year">2023</span>
+              <span class="pyq-marks">20 Marks</span>
+            </div>
+            <p class="pyq-q">Discuss the relationship between Sociology and history. How do they differ in their approach to the study of society?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta">
+              <span class="pyq-year">2020</span>
+              <span class="pyq-marks">10 Marks</span>
+            </div>
+            <p class="pyq-q">How is sociology different from common sense? Elaborate with examples.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta">
+              <span class="pyq-year">2018</span>
+              <span class="pyq-marks">20 Marks</span>
+            </div>
+            <p class="pyq-q">Describe the scope of sociology by examining both the formalistic and the synthetic schools of thought.</p>
+          </div>
+        </div>
+
+        <div class="upsc-note-box animate-on-scroll">
+          <h4><i class="fa fa-pencil"></i> UPSC Answer Writing Tips</h4>
+          <ul>
+            <li>Always define sociology first using at least 2 thinkers</li>
+            <li>For scope questions, compare both schools with arguments for and against</li>
+            <li>Common sense vs sociology: Use the Berger quote – sociology is "seeing through" social reality</li>
+            <li>Link emergence to Auguste Comte, Henri Saint-Simon, and the historical context (French/Industrial Revolution)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 2: SOCIOLOGY AS SCIENCE ===== -->
+    <section class="content-section section-anchor" id="sociology-science">
+      <div class="content-section-title">
+        🔬 Sociology as Science
+        <button class="bookmark-btn" data-topic="sociology-science"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">The debate about whether sociology can be a science — from Comte's positivism to Weber's interpretive approach and the fact-value debate.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">What is Science? Scientific Method</h3>
+        <p class="body-text">Science involves the systematic application of a method to develop reliable, verifiable knowledge. The key features of science are: <strong>empiricism</strong> (observation-based), <strong>objectivity</strong>, <strong>replication</strong>, <strong>verification</strong>, <strong>causality</strong>, and <strong>theory-building</strong>.</p>
+
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-check-circle" style="color:var(--success)"></i> Can Sociology be Scientific?</h4>
+            <ul>
+              <li><strong>YES:</strong> Uses surveys, experiments, statistics</li>
+              <li>Durkheim's study of suicide used statistical data</li>
+              <li>Hypothesis testing, sampling, variables</li>
+              <li>Can identify social patterns and laws</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-times-circle" style="color:var(--danger)"></i> Limitations of Sociology as Science</h4>
+            <ul>
+              <li>Subjectivity – researcher is part of society</li>
+              <li>Cannot conduct controlled lab experiments</li>
+              <li>Social phenomena are complex and context-dependent</li>
+              <li>Values always influence the researcher</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Positivism and Its Critique</h3>
+        <p class="body-text">
+          <strong>Positivism</strong> was founded by <strong>Auguste Comte</strong>. It argues that social science must follow the same methods as natural science — observation, experimentation, and formulation of universal laws.
+        </p>
+
+        <div class="thinker-quote animate-on-scroll">
+          <blockquote>"The first characteristic of the Positive Philosophy is that it regards all phenomena as subject to invariable natural Laws." </blockquote>
+          <cite>— Auguste Comte, The Course of Positive Philosophy</cite>
+        </div>
+
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-info-circle"></i> Comte's Law of Three Stages</h4>
+          <p class="body-text" style="margin:0">Society passes through three stages of thought:</p>
+          <div class="flow-steps" style="margin-top:1rem">
+            <div class="flow-step danger">1. Theological Stage<br/><small>God explains everything</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step warning">2. Metaphysical Stage<br/><small>Abstract forces explain</small></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step success">3. Positive/Scientific Stage<br/><small>Empirical observation</small></div>
+          </div>
+        </div>
+
+        <div class="concept-box secondary animate-on-scroll">
+          <h4><i class="fa fa-exclamation-triangle"></i> Critiques of Positivism</h4>
+          <ul class="key-points-list" style="margin-top:0.5rem">
+            <li><strong>Weber:</strong> Social action has subjective meaning – We need 'Verstehen' (interpretive understanding)</li>
+            <li><strong>Phenomenology (Husserl):</strong> Science must study conscious experience, not just observable facts</li>
+            <li><strong>Critical Theory (Frankfurt School):</strong> Science is not value-free; it serves ideological interests</li>
+            <li><strong>Post-modernism:</strong> There are no universal laws; knowledge is power</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Fact, Value, and Objectivity</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-database"></i> Social Fact (Durkheim)</h4>
+            <ul>
+              <li>Exist independently of individuals</li>
+              <li>Exercise external constraint on individuals</li>
+              <li>Can be studied objectively like physical facts</li>
+              <li><strong>Examples:</strong> Laws, customs, moral rules, suicide rates</li>
+              <li>"Treat social facts as things" — Durkheim</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-balance-scale"></i> Fact vs. Value (Weber)</h4>
+            <ul>
+              <li><strong>Fact:</strong> What IS (empirical reality)</li>
+              <li><strong>Value:</strong> What OUGHT to be (normative judgment)</li>
+              <li>Weber said: Keep them separate in scientific inquiry</li>
+              <li><strong>Value-freedom (Wertfreiheit):</strong> Separate personal values from scientific work</li>
+              <li><strong>Value-relevance:</strong> Values can guide choice of topic</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-eye"></i> Non-Positivist Methodologies</h4>
+            <ul>
+              <li><strong>Interpretivism:</strong> Understand social meanings (Weber, Dilthey)</li>
+              <li><strong>Phenomenology:</strong> Study lived experience (Schutz)</li>
+              <li><strong>Ethnomethodology:</strong> How people make sense of daily life (Garfinkel)</li>
+              <li><strong>Critical Theory:</strong> Uncover power and ideology</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Examine the tension between fact and value in sociological research. How did Weber resolve this tension?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2019</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically evaluate Positivism as a method of sociological enquiry.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2017</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">What do you mean by 'social fact'? How does Durkheim use it to establish sociology as a science?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 3: RESEARCH METHODS ===== -->
+    <section class="content-section section-anchor" id="research-methods">
+      <div class="content-section-title">
+        📊 Research Methods & Analysis
+        <button class="bookmark-btn" data-topic="research-methods"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Sociological research methods — quantitative vs qualitative, sampling techniques, surveys, interviews, and participant observation.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Quantitative vs Qualitative Methods</h3>
+        <div class="comparison-table-wrapper animate-on-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Dimension</th><th>Quantitative</th><th>Qualitative</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Orientation</td><td>Positivist, Objectivist</td><td>Interpretivist, Subjectivist</td></tr>
+              <tr><td>Data Type</td><td>Numbers, statistics</td><td>Words, meanings, experiences</td></tr>
+              <tr><td>Methods</td><td>Survey, questionnaire, experiments</td><td>Interview, observation, ethnography</td></tr>
+              <tr><td>Goal</td><td>Test hypotheses, measure variables</td><td>Understand meanings, explore social worlds</td></tr>
+              <tr><td>Examples</td><td>Census, National Family Health Survey</td><td>Fieldwork, life history, focus groups</td></tr>
+              <tr><td>Key Thinkers</td><td>Durkheim, Comte</td><td>Weber, Mead, Goffman</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Key Research Concepts</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-percentage"></i> Variables & Hypothesis</h4>
+            <ul>
+              <li><strong>Variable:</strong> Any attribute that varies (age, income, caste)</li>
+              <li><strong>Independent Variable:</strong> Cause (e.g., education)</li>
+              <li><strong>Dependent Variable:</strong> Effect (e.g., income)</li>
+              <li><strong>Hypothesis:</strong> Testable proposition stating relationship between variables</li>
+              <li><strong>Null Hypothesis:</strong> No relationship exists</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-users-cog"></i> Sampling Methods</h4>
+            <ul>
+              <li><strong>Random Sampling:</strong> Every member has equal chance (most scientific)</li>
+              <li><strong>Stratified Sampling:</strong> Sample from each sub-group proportionately</li>
+              <li><strong>Cluster Sampling:</strong> Sample groups/clusters, not individuals</li>
+              <li><strong>Snowball Sampling:</strong> Existing subjects recruit new ones (hidden populations)</li>
+              <li><strong>Purposive Sampling:</strong> Researcher selects based on criteria</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-check-double"></i> Reliability & Validity</h4>
+            <ul>
+              <li><strong>Reliability:</strong> Consistency — same results if repeated</li>
+              <li><strong>Validity:</strong> Does it measure what it claims to measure?</li>
+              <li><strong>Internal Validity:</strong> Results are due to the variable studied</li>
+              <li><strong>External Validity:</strong> Results can be generalized</li>
+              <li><em>Qualitative research often scores low on reliability but high on validity</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Data Collection Techniques</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-poll"></i> Survey Method</h4>
+            <ul>
+              <li>Collects data from large, representative samples</li>
+              <li><strong>Advantages:</strong> Large-scale, replicable, statistical analysis</li>
+              <li><strong>Types:</strong> Questionnaire (self-administered), Interview schedule</li>
+              <li><strong>Disadvantages:</strong> Superficial, cannot probe deeply</li>
+              <li><em>Used by:</em> Durkheim (Suicide study), NSSO, Census</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-comments"></i> Interview Method</h4>
+            <ul>
+              <li><strong>Structured:</strong> Fixed questions; uniform format</li>
+              <li><strong>Unstructured:</strong> Free-flowing; exploratory</li>
+              <li><strong>Semi-structured:</strong> Mix of both</li>
+              <li><strong>Focus Group Discussion (FGD):</strong> Group interaction around a theme</li>
+              <li>Allows probing — why and how questions</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-eye"></i> Observation Method</h4>
+            <ul>
+              <li><strong>Non-participant Observation:</strong> Observer watches without joining</li>
+              <li><strong>Participant Observation:</strong> Observer joins the group</li>
+              <li><strong>Overt vs Covert:</strong> Known vs unknown to subjects</li>
+              <li>Best method for studying natural social settings</li>
+              <li><em>Classic:</em> Malinowski's Trobriand Island study</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="upsc-note-box animate-on-scroll">
+          <h4><i class="fa fa-pencil"></i> UPSC Notes – Research Methods</h4>
+          <ul>
+            <li>For 20-mark questions on method: define → explain types → advantages & disadvantages → give examples → sociological contribution</li>
+            <li><strong>Durkheim</strong> used quantitative method (statistics on suicide rates) to establish sociology as a science</li>
+            <li><strong>Weber</strong> used qualitative method (verstehen) to study Protestant Ethic and Capitalism</li>
+            <li>Mention <strong>participant observation</strong> as the most powerful qualitative tool for Indian village studies (e.g., M.N. Srinivas in Rampura village)</li>
+          </ul>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Examine the strengths and limitations of participant observation as a method of sociological research.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2021</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">What are the differences between positivist and phenomenological methods in sociology?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 4: STRATIFICATION ===== -->
+    <section class="content-section section-anchor" id="stratification">
+      <div class="content-section-title">
+        📏 Stratification & Mobility
+        <button class="bookmark-btn" data-topic="stratification"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Social stratification is the hierarchical arrangement of society — from class, status, and power to theories of inequality and social mobility.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Concepts: Equality, Inequality, Hierarchy, Exclusion</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-not-equal"></i> Inequality & Hierarchy</h4>
+            <ul>
+              <li><strong>Social Inequality:</strong> Unequal distribution of resources, opportunities, and power</li>
+              <li><strong>Hierarchy:</strong> Ranked ordering of social positions</li>
+              <li><strong>Exclusion:</strong> Groups denied access to rights and resources</li>
+              <li><strong>Poverty:</strong> Absolute vs Relative poverty</li>
+              <li><strong>Deprivation:</strong> Relative deprivation (Runciman) – feeling deprived relative to others</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-sitemap"></i> Weber's Three-Dimensional Model</h4>
+            <ul>
+              <li><strong>Class:</strong> Economic position — life chances in the market</li>
+              <li><strong>Status (Stand):</strong> Social honor/prestige — lifestyle, estimation by others</li>
+              <li><strong>Party (Power):</strong> Organized pursuit of political goals</li>
+              <li>These are analytically separate but empirically interconnected</li>
+              <li><em>Example:</em> A Brahmin priest may have high status but low class</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Theories of Stratification</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-cogs"></i> Structural-Functionalist Theory</h4>
+            <ul>
+              <li><strong>Davis & Moore (1945):</strong> Stratification is universal and necessary</li>
+              <li>Society needs the most talented people to fill the most important roles</li>
+              <li>Differential rewards (salary, prestige) motivate performance</li>
+              <li><em>Critique:</em> Ignores inherited privilege, luck, discrimination</li>
+              <li>Tumin's critique: "The Davis-Moore Hypothesis is ideologically conservative"</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-fist-raised"></i> Marxist Theory</h4>
+            <ul>
+              <li>Class is the primary basis of stratification</li>
+              <li>Based on ownership of means of production</li>
+              <li>Two main classes: Bourgeoisie (owners) vs Proletariat (workers)</li>
+              <li>Class conflict is the engine of history</li>
+              <li>Stratification is exploitative, not functional</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-brain"></i> Weberian Theory</h4>
+            <ul>
+              <li>Three overlapping hierarchies: Class, Status, Party</li>
+              <li>Status groups can be independent of economic class</li>
+              <li>In India: Caste is primarily a status group</li>
+              <li>India's caste system is a classic example of status-based stratification</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Social Mobility</h3>
+        <p class="body-text">Social mobility refers to the movement of individuals or groups from one social position to another within the stratification system.</p>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-arrows-alt-v"></i> Types of Mobility</h4>
+            <ul>
+              <li><strong>Vertical:</strong> Upward or Downward movement</li>
+              <li><strong>Horizontal:</strong> Movement at same level</li>
+              <li><strong>Intergenerational:</strong> Between generations (son vs father's position)</li>
+              <li><strong>Intragenerational:</strong> Within a lifetime (career change)</li>
+              <li><strong>Structural mobility:</strong> Due to change in occupational structure</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-door-open"></i> Open vs. Closed Systems</h4>
+            <ul>
+              <li><strong>Open System (Class):</strong> Mobility is possible; achieved status</li>
+              <li><strong>Closed System (Caste):</strong> Mobility is restricted; ascribed status</li>
+              <li><strong>India:</strong> Traditionally closed (caste), now more open</li>
+              <li>Reservations are a government mechanism for mobility</li>
+              <li>Education and urbanization increase mobility</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2022</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically evaluate the Davis-Moore theory of stratification. Is stratification inevitable in society?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2019</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Examine the Weberian concept of class, status, and party as distinct dimensions of stratification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 5: WORKS & ECONOMIC LIFE ===== -->
+    <section class="content-section section-anchor" id="works-economic">
+      <div class="content-section-title">
+        💼 Works & Economic Life
+        <button class="bookmark-btn" data-topic="works-economic"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Sociological analysis of work, economic systems, labor, and the organization of production.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Social Organization of Work</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-industry"></i> Division of Labour (Durkheim)</h4>
+            <ul>
+              <li><strong>Mechanical Solidarity:</strong> Pre-industrial — similarity, collective conscience</li>
+              <li><strong>Organic Solidarity:</strong> Industrial — interdependence, specialization</li>
+              <li>Durkheim: DoL can lead to anomie if unregulated</li>
+              <li><strong>Forced Division:</strong> Based on ascription (caste), not capacity — leads to dysfunction</li>
+              <li><strong>Normal Division:</strong> Based on merit and talent</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-link"></i> Alienation (Marx)</h4>
+            <ul>
+              <li>Workers are alienated (estranged) from their labor under capitalism</li>
+              <li><strong>4 Types of Alienation:</strong> From product, process, fellow workers, species-being</li>
+              <li>Workers produce commodities that become external to them</li>
+              <li>Alienation is the result of private ownership of means of production</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-building"></i> Formal & Informal Organizations</h4>
+            <ul>
+              <li><strong>Formal:</strong> Clear hierarchy, written rules (bureaucracy)</li>
+              <li><strong>Informal:</strong> Unofficial networks, personal relationships within organizations</li>
+              <li><strong>Hawthorne Effect:</strong> Worker productivity influenced by social (not just physical) factors</li>
+              <li>Informal norms can resist or support formal authority</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Capitalism vs Socialism</h3>
+        <div class="comparison-table-wrapper animate-on-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Feature</th><th>Capitalism</th><th>Socialism</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ownership</td><td>Private</td><td>Public/State</td></tr>
+              <tr><td>Motivation</td><td>Profit motive</td><td>Social welfare</td></tr>
+              <tr><td>Distribution</td><td>Market mechanism</td><td>Planned/equal distribution</td></tr>
+              <tr><td>Inequality</td><td>High</td><td>Lower (ideally)</td></tr>
+              <tr><td>Labor</td><td>Wage labor; alienation (Marx)</td><td>Workers control production</td></tr>
+              <tr><td>Key Thinker</td><td>Adam Smith</td><td>Karl Marx</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-users"></i> Informal Sector in India</h4>
+          <p class="body-text" style="margin:0">The informal sector (unorganized sector) constitutes about <strong>90% of India's workforce</strong>. It includes daily wage laborers, street vendors, domestic workers, and agricultural laborers. Key features: no social security, no formal contracts, seasonal work, low wages. <strong>UPSC relevance:</strong> Connect to labor migration, bonded labor, and welfare policies like MGNREGA.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 6: POLITICS & SOCIETY ===== -->
+    <section class="content-section section-anchor" id="politics-society">
+      <div class="content-section-title">
+        🏛️ Politics & Society
+        <button class="bookmark-btn" data-topic="politics-society"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Sociological theories of power, the state, democracy, civil society, and ideology.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Power, Authority, and Legitimacy</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-bolt"></i> Max Weber's Types of Authority</h4>
+            <ul>
+              <li><strong>Traditional Authority:</strong> Based on custom and tradition (Kings, patriarchs)</li>
+              <li><strong>Charismatic Authority:</strong> Based on exceptional personal qualities (Gandhi, Hitler)</li>
+              <li><strong>Legal-Rational Authority:</strong> Based on law and impersonal rules (modern bureaucracy)</li>
+              <li>Modern states tend toward Legal-Rational authority</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-crown"></i> Theories of Power</h4>
+            <ul>
+              <li><strong>Pluralist Theory:</strong> Power is dispersed among competing groups</li>
+              <li><strong>Elite Theory (Pareto, Mosca):</strong> Power always concentrated in a minority elite</li>
+              <li><strong>Power Elite (C.W. Mills):</strong> Military, corporate, and political leaders form an interlocking elite in the USA</li>
+              <li><strong>Marxist:</strong> State is an instrument of the ruling class (class power)</li>
+              <li><strong>Foucault:</strong> Power is diffuse, embedded in discourse and institutions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="key-points-box animate-on-scroll">
+          <h4><i class="fa fa-key"></i> Key Concepts: State, Civil Society, Ideology</h4>
+          <ul class="key-points-list">
+            <li><strong>Nation:</strong> A political community sharing territory, history, culture, and language</li>
+            <li><strong>State (Weber):</strong> Claims monopoly of legitimate use of physical force within a territory</li>
+            <li><strong>Citizenship:</strong> T.H. Marshall — Civil → Political → Social rights (progressive expansion)</li>
+            <li><strong>Democracy:</strong> Rule by the people; Schumpeter — elite competition for votes</li>
+            <li><strong>Civil Society:</strong> Voluntary organizations between state and family (NGOs, press, unions)</li>
+            <li><strong>Ideology (Marx):</strong> Dominant ideas of any age are the ideas of the ruling class — false consciousness</li>
+            <li><strong>Hegemony (Gramsci):</strong> Domination through consent, not just force — cultural leadership</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 7: RELIGION & SOCIETY ===== -->
+    <section class="content-section section-anchor" id="religion-society">
+      <div class="content-section-title">
+        🕌 Religion & Society
+        <button class="bookmark-btn" data-topic="religion-society"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Sociological Theories of Religion</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-church"></i> Durkheim – Religion as Social Fact</h4>
+            <ul>
+              <li>Religion divides world into sacred and profane</li>
+              <li>Studied Australian Aboriginal Totemism</li>
+              <li>Religion reinforces social solidarity and collective conscience</li>
+              <li>God = Society; worshipping god = society worshipping itself</li>
+              <li>"The Elementary Forms of Religious Life" (1912)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-cross"></i> Weber – Religion & Capitalism</h4>
+            <ul>
+              <li>"The Protestant Ethic and the Spirit of Capitalism" (1905)</li>
+              <li>Calvinism's doctrine of predestination → worldly asceticism → capital accumulation</li>
+              <li>Ideas (religion) can drive economic change</li>
+              <li>Compared Protestant, Hindu, Confucian ethics</li>
+              <li>Hinduism's caste system and karma were barriers to capitalism</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-hammer-and-sickle" style="color:var(--danger)"></i> Marx – Religion as Opium</h4>
+            <ul>
+              <li>"Religion is the opium of the masses"</li>
+              <li>Religion is ideological — justifies inequality</li>
+              <li>Provides false comfort ("promise of heaven")</li>
+              <li>Reflects economic base; controlled by ruling class</li>
+              <li>Will wither away after communist revolution</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="concept-box accent animate-on-scroll">
+          <h4><i class="fa fa-chart-line"></i> Secularization Thesis</h4>
+          <p class="body-text" style="margin:0">
+            <strong>Secularization</strong> = the process by which religion loses social and cultural significance. <strong>Wilson:</strong> Industrialization, urbanization, and rationalization erode religion's influence. <strong>Stark & Bainbridge (critique):</strong> Religion never dies; people switch suppliers (from church to cults). <strong>Indian Context:</strong> India adopted a secular constitution but religion remains central to politics, identity, and social life — challenging the secularization thesis.
+          </p>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically evaluate Weber's thesis on the relationship between Protestant ethic and the spirit of capitalism.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2020</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">Explain Durkheim's theory of religion. How does he distinguish between sacred and profane?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 8: KINSHIP SYSTEMS ===== -->
+    <section class="content-section section-anchor" id="kinship">
+      <div class="content-section-title">
+        👨‍👩‍👧‍👦 Systems of Kinship
+        <button class="bookmark-btn" data-topic="kinship"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Family, Household, and Marriage</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-home"></i> Types of Family</h4>
+            <ul>
+              <li><strong>Nuclear:</strong> Husband, wife, and unmarried children</li>
+              <li><strong>Joint/Extended:</strong> Three or more generations living together</li>
+              <li><strong>Single-Parent:</strong> One parent raising children</li>
+              <li><strong>Matrilineal:</strong> Descent through female line (Khasis, Nairs)</li>
+              <li><strong>Patrilineal:</strong> Descent through male line (most of India)</li>
+              <li><strong>Bilateral:</strong> Descent through both lines</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-ring"></i> Forms of Marriage</h4>
+            <ul>
+              <li><strong>Monogamy:</strong> One spouse at a time</li>
+              <li><strong>Polygyny:</strong> One man, multiple wives (prevalent in some tribal communities)</li>
+              <li><strong>Polyandry:</strong> One woman, multiple husbands (Todas, Jaunsar-Bawar)</li>
+              <li><strong>Endogamy:</strong> Marry within the group (caste endogamy in India)</li>
+              <li><strong>Exogamy:</strong> Marry outside the group (gotra exogamy)</li>
+              <li><strong>Anuloma:</strong> Hypergamy (boy from higher group)</li>
+              <li><strong>Pratiloma:</strong> Hypogamy (girl from higher group)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-venus-mars"></i> Patriarchy & Gender</h4>
+            <ul>
+              <li><strong>Patriarchy:</strong> System of male dominance — control over women's labor, sexuality, mobility</li>
+              <li><strong>Sylvia Walby:</strong> 6 structures of patriarchy (household, paid work, culture, sexuality, violence, state)</li>
+              <li><strong>Sexual division of labour:</strong> Women's work is domestic (unpaid), devalued</li>
+              <li><strong>Feminist critique:</strong> Family is a site of oppression, not just love</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="concept-box success animate-on-scroll">
+          <h4><i class="fa fa-sync"></i> Contemporary Trends in Family</h4>
+          <ul class="key-points-list" style="margin-top:0.5rem">
+            <li>Nuclear family replacing joint family in urban India</li>
+            <li>Rise of single-parent families due to divorce, migration</li>
+            <li>Same-sex families and live-in relationships are legally recognized (increasingly)</li>
+            <li>Women's workforce participation is changing family dynamics</li>
+            <li>Technology (social media) creating new forms of kin networks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIT 9: SOCIAL CHANGE ===== -->
+    <section class="content-section section-anchor" id="social-change">
+      <div class="content-section-title">
+        🔄 Social Change in Modern Society
+        <button class="bookmark-btn" data-topic="social-change"><i class="fa-regular fa-bookmark"></i></button>
+      </div>
+      <p class="content-section-subtitle">Theories of social change — evolution, diffusion, modernization, development, and globalization.</p>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Theories of Social Change</h3>
+        <div class="content-grid animate-on-scroll">
+          <div class="content-card">
+            <h4><i class="fa fa-dna"></i> Evolutionary Theory</h4>
+            <ul>
+              <li>Society evolves from simple → complex (Spencer)</li>
+              <li>Unilinear evolution: All societies follow the same path (Comte, Morgan)</li>
+              <li>Multilinear evolution: Different paths are possible (Steward)</li>
+              <li><em>Critique:</em> Evolutionary = Western = developed; rest = primitive (ethnocentrism)</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-sync-alt"></i> Cyclical Theory</h4>
+            <ul>
+              <li>History moves in cycles, not linear progression</li>
+              <li><strong>Spengler:</strong> Cultures grow and decay like organisms</li>
+              <li><strong>Pareto:</strong> Circulation of elites ("lions" replace "foxes")</li>
+              <li><strong>Sorokin:</strong> Ideational → Idealistic → Sensate culture cycles</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-star-of-david"></i> Structural-Functional Theory</h4>
+            <ul>
+              <li>Change is slow, gradual, adaptive</li>
+              <li>Society seeks equilibrium (Parsons)</li>
+              <li>Change occurs through differentiation and integration</li>
+              <li><em>Critique:</em> Conservative — cannot explain revolutions and rapid change</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h4><i class="fa fa-fist-raised" style="color:var(--danger)"></i> Marxist (Conflict) Theory</h4>
+            <ul>
+              <li>Change is driven by class conflict</li>
+              <li>Dialectical materialism: Thesis → Antithesis → Synthesis</li>
+              <li>Economic base determines superstructure</li>
+              <li>Revolutions are the locomotives of history</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Globalization and Social Change</h3>
+
+        <div class="concept-box animate-on-scroll">
+          <h4><i class="fa fa-globe"></i> Globalization – Key Dimensions</h4>
+          <div class="content-grid" style="margin-top: 1rem">
+            <div style="font-size:0.85rem; color:var(--text-secondary)">
+              <strong style="color:var(--primary-light)">Economic:</strong> Free trade, TNCs, FDI, deindustrialization<br/>
+              <strong style="color:var(--primary-light)">Cultural:</strong> McDonaldization (Ritzer) — homogenization + hybridization (Glocalization)<br/>
+              <strong style="color:var(--primary-light)">Political:</strong> Weakening of state sovereignty, rise of supranational bodies (UN, WTO)<br/>
+              <strong style="color:var(--primary-light)">Social:</strong> Migration, diaspora, new social movements
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-box animate-on-scroll">
+          <h4><i class="fa fa-search"></i> Case Study – Development and Dependency</h4>
+          <p>The <strong>Dependency Theory</strong> (Andre Gunder Frank) argues that developing nations remain underdeveloped because their surplus is extracted by developed nations through trade and colonial legacy. India's colonial experience stripped it of capital, skills, and industrial development. <strong>Wallerstein's World-Systems Theory</strong>: Core (developed) → Semi-periphery → Periphery (developing). Post-independence India's mixed economy was a response to dependency concerns.</p>
+        </div>
+
+        <div class="pyq-box animate-on-scroll">
+          <h4><i class="fa fa-star"></i> Previous Year Questions – Social Change</h4>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2023</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Critically analyze the impact of globalization on Indian society and culture.</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2021</span><span class="pyq-marks">20 Marks</span></div>
+            <p class="pyq-q">Evaluate the Marxist theory of social change. How does it explain revolutions?</p>
+          </div>
+          <div class="pyq-item">
+            <div class="pyq-meta"><span class="pyq-year">2019</span><span class="pyq-marks">10 Marks</span></div>
+            <p class="pyq-q">Discuss the role of education as an agent of social change.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="text-center" style="padding: 3rem 0">
+      <p style="color:var(--text-muted); margin-bottom:1rem">Continue your learning journey</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+        <a href="thinkers.html" class="btn btn-primary"><i class="fa fa-users"></i> Explore Thinkers</a>
+        <a href="paper2.html" class="btn btn-secondary"><i class="fa fa-landmark"></i> Go to Paper II</a>
+        <a href="quiz.html" class="btn btn-outline"><i class="fa fa-question-circle"></i> Take a Quiz</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">⚗️</span><span class="logo-text">SocioPedia</span></a>
+        <p>India's most comprehensive UPSC Sociology Optional learning platform.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Paper I Topics</h5>
+        <ul>
+          <li><a href="#sociology-discipline">The Discipline</a></li>
+          <li><a href="#sociology-science">Sociology as Science</a></li>
+          <li><a href="#stratification">Stratification</a></li>
+          <li><a href="#social-change">Social Change</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="thinkers.html">Thinkers</a></li>
+          <li><a href="pyq.html">PYQ Bank</a></li>
+          <li><a href="quiz.html">Quizzes</a></li>
+          <li><a href="mindmap.html">Mind Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SocioPedia. Built for UPSC aspirants.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa fa-arrow-up"></i></button>
+<div class="toast" id="toast"><i class="fa fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
